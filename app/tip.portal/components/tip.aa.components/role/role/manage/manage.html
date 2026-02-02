@@ -1,0 +1,127 @@
+<div kendo-window="revokeUserRole" k-options="revokeUserRoleWindowOptions"></div>
+<h1 ng-if="!isCreate">Role Details: {{role.name}}
+    <i class="glyphish-info blue-grey icon-xs pull-right"
+       tooltip-placement="left"
+       uib-tooltip="Changes on “Roles” and “Users” tabs are saved every time you press Apply on popup.
+       Changes on “Role Information” tab are not saved automatically,
+       make sure to use Update button if you changed name or permissions.">
+    </i>
+</h1>
+<h1 ng-if="isCreate">Create New Role
+    <i class="glyphish-info blue-grey icon-xs pull-right"
+       tooltip-placement="left"
+       uib-tooltip="Enter Role Name, select permissions for the role and press Create button to create a
+                            role and proceed to Groups and Users tabs.">
+    </i>
+</h1>
+<uib-tabset active="activeTabIndex">
+    <uib-tab index="0" heading="Role Information">
+        <form>
+            <!--Role Details-->
+            <div class="row tip-form-group" has-error-block>
+                <div class="col-xs-3 form-control-label">
+                    <label ng-class="{'required' : isCreate}">Role Name</label>
+                </div>
+                <div class="col-xs-5">
+                    <input type="text"
+                           class="form-control"
+                           name="roleName"
+                           ng-model="role.name"
+                           ng-change="roleNameChanged()"
+                           tip-aa-validation="manageRoleValidation"
+                           tip-aa-required-msg="Role Name is required."
+                           tip-aa-max-val="200"
+                           tip-aa-max-msg="Role Name can contain maximum of 200 characters"
+                           tip-aa-pattern-val="^([a-zA-Z0-9 ]*)$"
+                           tip-aa-pattern-msg="Rolename can contain only alphabets and numbers" >
+                </div>
+
+            </div>
+            <div class="row tip-form-group" ng-show="showAvailabilityForNDU">
+                <div class="col-xs-3 form-control-label">
+                    <label>Available to Non-Deloitte users</label>
+                </div>
+                <div class="col-xs-9 radio">
+                    <label>
+                        <input type="radio" name="availableToExternalUsers" ng-disabled="!canBeSetAvailability()"
+                               ng-click="setAvailability4NDU($event, true)" ng-checked="getAvailability4NDU()"
+                               checked="checked">
+                        <span ng-class="{disabled: !canBeSetAvailability()}"></span>
+                        Yes
+                    </label>
+                    <label popover-is-open="availableToExternalUsersIssue.value" popover-placement="right"
+                           popover-class="popover-alert-warning" uib-popover="{{availableToExternalUsersIssue.text}}"
+                           popover-trigger="none">
+                        <input type="radio" name="availableToExternalUsers" ng-disabled="!canBeSetAvailability()"
+                               ng-click="setAvailability4NDU($event, false)" ng-checked="!getAvailability4NDU()">
+                        <span ng-class="{disabled: !canBeSetAvailability()}"></span>
+                        No
+                    </label>
+                </div>
+            </div>
+            <div class="row tip-form-group">
+                <div class="col-xs-3 form-control-label">
+                    <label>Choose Permissions</label>
+                </div>
+                <div class="col-xs-5" ng-if="groupedPermissions.length">
+                    <div kendo-tree-view="tree" k-options="treeviewOptions" k-on-check="treeViewCheck(item)"
+                         class="list-permissions">
+                    </div>
+                </div>
+            </div>
+            <div class="row tip-form-group">
+                <div class="form-buttons group-button pull-right">
+                    <button class="btn btn-secondary form-button"
+                            ng-if="!isCreate"
+                            ng-disabled="!currentItemdirty && !isRoleNameChanged"
+                            ng-click="reloadCurrentRole()">Cancel
+                    </button>
+                    <button ng-if="isCreate" class="btn btn-primary form-button" ng-click="saveRole()"
+                            ng-disabled="inProgress || !role.name.length || (!currentItemdirty && !isRoleNameChanged)">
+                        Create
+                    </button>
+                    <button ng-if="!isCreate" class="btn btn-primary form-button" ng-click="saveRole()"
+                            ng-disabled="inProgress || !role.name.length || (!currentItemdirty && !isRoleNameChanged)">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+    <uib-tab index="1" heading="Groups" disable="isCreate || currentItemdirty || isRoleNameChanged" ng-click="activateTabContent(1)">
+        <form>
+            <div class="form-group-controls-container">
+                <div class="row tip-form-group">
+                    <div class="col-xs-12" ng-if="groupsDataSource && isGroupsActivated">
+                        <tip-grid widget-id="f85f6585-fb6a-4b7f-a9c8-0194b4c20e49"
+                                  grid-data-source="groupsDataSource"
+                                  options="groupsOptions"
+                                  presets="presets">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+    <uib-tab index="2" heading="Users" disable="isCreate || currentItemdirty || isRoleNameChanged" ng-click="activateTabContent(2)">
+        <form>
+            <div class="form-group-controls-container">
+                <div class="row tip-form-group">
+                    <div class="col-xs-12" ng-if="usersDataSource && isUsersActivated">
+                        <tip-grid widget-id="manageUsersRolesGrid"
+                                  grid-data-source="usersDataSource"
+                                  options="usersOptions"
+                                  presets="presets"
+                                  class="role-details-users">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+</uib-tabset>
+<div class="form-buttons group-button pull-right">
+    <button class="btn btn-secondary form-button" ng-click="backToRoles()">
+        Close
+    </button>
+</div>

@@ -1,0 +1,29 @@
+<h1>Manage Groups</h1>
+<div class="row tip-form-group">
+    <div class="col-xs-2 form-control-label">
+        <label>Choose a Module</label>
+    </div>
+    <div class="col-xs-5">
+        <tip-Aa-Module-Select options="moduleSelect" model="moduleSelectedId" modules="modules"/>
+    </div>
+</div>
+<div class="row tip-form-group">
+    <div class="col-xs-2 form-control-label">
+        <label>Display Global Groups</label>
+    </div>
+    <div class="col-xs-5">
+        <tip-checkbox
+            checkbox-class="k-form-checkbox-row"
+            label-class="no-label"
+            uib-tooltip="Display Global Groups"
+            tooltip-placement="right"
+            checkbox-click="showGlobal()"
+            model="showGlobalFlag">
+        </tip-checkbox>
+    </div>
+</div>
+<tip-grid widget-id="{{userGroupManagmentId}}"
+          grid-data-source="userGroupManagmentDataSource"
+          options="userGroupManagmentOptions"
+          selected-rows="selectedRows">
+</tip-grid>

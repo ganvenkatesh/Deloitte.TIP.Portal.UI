@@ -1,0 +1,112 @@
+.tip-wizard {
+    margin-bottom: 50px;
+    margin-top: 15px;
+}
+.tip-nav {
+    margin-bottom: 0;
+    list-style: none;
+    > li {
+        position: relative;
+        display: block;
+        &:hover, &:focus {
+            text-decoration: none;
+            background-color: #eee;
+        }
+        > a {
+            text-decoration: none;
+            position: relative;
+            display: block;
+            padding: 10px 15px;
+        }
+        &.disabled > a {
+            color: #777;
+            &:hover, &:focus {
+                color: #777;
+                text-decoration: none;
+                cursor: not-allowed;
+                background-color: transparent;
+            }
+        }
+    }
+    .open > a {
+        background-color: #eee;
+        border-color: #337ab7;
+        &:hover, &:focus {
+            background-color: #eee;
+            border-color: #337ab7;
+        }
+    }
+}
+.tip-nav-pills > li {
+    float: left;
+    + li {
+        margin-left: 2px;
+    }
+    &.active{
+        background-color: #00a3e0;
+        &:hover, &:focus {
+            background-color: #00a3e0;
+        }
+    }
+    &.active > a > p , &.active > a > h3 {
+        color: #fff;
+        &:hover, &:focus {
+            color: #fff;
+        }
+    }
+}
+
+.tip-nav-justified {
+    width: 100%;
+    > {
+        li {
+            float: none;
+            > a {
+                margin-bottom: 5px;
+                text-align: center;
+            }
+        }
+        .dropdown .dropdown-menu {
+            top: auto;
+            left: auto;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .tip-nav-justified > li {
+        display: table-cell;
+        width: 1%;
+        > a {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.tip-thumbnail {
+    display: block;
+    padding: 4px;
+    margin-bottom: 20px;
+    line-height: 1.42857143;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    -webkit-transition: border .2s ease-in-out;
+    -o-transition: border .2s ease-in-out;
+    transition: border .2s ease-in-out;
+    > img, a > img {
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+a.tip-thumbnail {
+    &:hover, &:focus, &.active {
+        border-color: #337ab7;
+    }
+}
+
+.tip-thumbnail .caption {
+    padding: 9px;
+    color: #333;
+}
+

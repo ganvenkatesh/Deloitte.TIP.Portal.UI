@@ -1,0 +1,31 @@
+$footer-height: 75px;
+.wrapper {
+    position:relative;
+    min-height: 88%;
+    margin: 0 auto -50;
+}
+
+.footer{
+
+    width: 90%;
+    margin: 15px auto;
+    font-size: 11px;
+    height: $footer-height;
+
+    p {
+        margin-top: 15px;
+        font-size: 11px;
+        line-height: 18px;
+    }
+
+    .footer-links{
+        margin-top: 10px;
+    }
+
+}
+.footer-position {
+    bottom: 0;
+}
+.push {
+    height: $footer-height;
+}

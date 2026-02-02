@@ -1,0 +1,25 @@
+.form-control {
+	box-sizing: border-box;
+}
+.input-group{
+    border-color: #D0D0CE;
+
+    .form-control {
+	    padding-left: 14px;
+    	font-weight: normal;
+    }
+}
+.grid-actions > div:nth-child(2) {
+    position: static;
+    float: right;
+}
+h1 {
+    margin-bottom: 25px;
+}
+
+.left-sidebar ul.left-sidebar-content {
+    overflow-x: hidden;
+}
+.nav > li > a:focus {
+        background-color: $nav-tabs_li_a;
+}

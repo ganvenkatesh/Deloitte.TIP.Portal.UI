@@ -1,0 +1,98 @@
+<form name="searchForm" ng-submit="search()">
+    <div class="row tip-form-group">
+        <div class="col-xs-2 form-control-label">
+            <label>Search by</label>
+        </div>
+        <div class="col-xs-5">
+            <select kendo-drop-down-list
+                    class="form-control"
+                    k-data-text-field="'label'"
+                    k-data-value-field="'value'"
+                    k-ng-model="selectedSearchType"
+                    k-data-source="configuration.searchOptions[selectedEntityType]">
+            </select>
+        </div>
+    </div>
+    <div class="row tip-form-group">
+        <div class="col-xs-2 form-control-label">
+            <label>Keyword(s)</label>
+        </div>
+        <div class="col-xs-5">
+            <div class="col-xs-12 input-group">
+                <input type="text"
+                       class="form-control placeholder-grey"
+                       placeholder="Enter at least {{selectedSearchType.minLength}} characters to perform the search."
+                       name="searchText"
+                       ng-model="searchText"
+                       ng-required="true"
+                       ng-minlength="selectedSearchType.minLength"
+                       ng-maxlength="selectedSearchType.maxLength"
+                       tabindex="0"
+                       required="required"
+                       aria-required="true"
+                       aria-invalid="true"
+                >
+                <span class="input-group-btn" style="width:30px;">
+                    <button type="submit" class="searchBtn btn btn-default" ng-disabled="!searchForm.$valid ">
+                        <i class="glyphish glyphish-search" style="font-weight:900;"></i>
+                    </button>
+                </span>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!--<div class="row">
+		<div class="col-xs-12">
+			<form class="form-horizontal" name="searchForm" ng-submit="search()">
+				<div class="form-group">
+
+					<div class="form-inline">
+						<div class="form-group col-xs-12">
+							<label class="control-label">Search by: &nbsp;&nbsp;&nbsp;&nbsp;</label>
+							<select kendo-drop-down-list
+									class="form-control"
+							        k-data-text-field="'label'"
+							        k-data-value-field="'value'"
+							        k-ng-model="selectedSearchType"
+							        k-data-source="configuration.searchOptions[selectedEntityType]"
+							        style="width: 315px;"></select>
+						</div>
+					</div>
+
+				</div>
+				<div class="form-group  has-feedback">
+					<div class="form-inline">
+						<div class="form-group col-xs-10">
+							<label class="control-label">Keyword(s): &nbsp;</label>
+
+							<div class="input-group col-md-8">
+								<input type="text"
+								       class="form-control hasclear placeholder-grey search-input"
+								       placeholder="Enter at least {{selectedSearchType.minLength}} characters to perform the search."
+								       style="padding-left: 14px;"
+								       name="searchText"
+								       ng-model="searchText"
+								       ng-required="true"
+								       ng-minlength="selectedSearchType.minLength"
+								       ng-maxlength="selectedSearchType.maxLength"
+								       tabindex="0"
+								       required="required"
+								       aria-required="true"
+								       aria-invalid="true">
+
+								<span class="input-group-btn" style="width:30px;">
+                					<button type="submit"
+	                                        class="searchBtn btn btn-default"
+	                                        ng-disabled="!searchForm.$valid ">
+	                                    <i class="glyphish glyphish-search" style="font-weight:900;"></i>
+	                                </button>
+              					</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+</div>-->
+<!--<hr ng-if="showSeparator"/>-->

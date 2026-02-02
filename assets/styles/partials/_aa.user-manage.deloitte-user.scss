@@ -1,0 +1,53 @@
+.deloitte-user-popup {
+    .full-search-form-container {
+        padding: 0;
+        width: 240px;
+    }
+}
+.form-group-controls-container {
+    padding-left: 35px;
+    padding-right: 35px;
+    margin-bottom: 15px;
+}
+.group-controls-header,
+.form-header
+{
+    padding-left: 25px;
+}
+.tip-form-group {
+    margin-bottom: 5px;
+    &.form-buttons {
+        padding-top: 15px;
+        text-align: right;
+        &.group-button {
+            padding-right: 0;
+            margin-right: -35px;
+        }
+        & > button > span {
+            font-size: 14px !important;
+            vertical-align: middle;
+        }
+        & > button {
+            margin-left: 5px;
+        }
+    }
+}
+
+.manage-group-name-field-row {
+    padding-left: 10px;
+    padding-top: 10px;
+}
+
+.form-buttons {
+    padding-top: 15px;
+    &.group-button {
+        padding-right: 15px;
+    }
+    & > button > span {
+        font-size: 14px !important;
+        vertical-align: middle;
+    }
+    & > button {
+        margin-left: 5px;
+    }
+}

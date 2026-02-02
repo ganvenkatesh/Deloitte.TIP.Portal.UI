@@ -1,0 +1,93 @@
+.tip-tag {
+    border: #00a3e0;
+    background-color: #00a3e0;
+    line-height: 25px;
+    color: #ffffff;
+    margin-right: 5px;
+    font-family: "Open Sans";
+    font-size: 12px;
+    padding-right: 10px;
+    padding-left: 10px;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 200px;
+    max-width: 200px;
+    position: relative;
+
+    &.disabled {
+        background-color: #63666A;
+        color: #FFF;
+        opacity: .65;
+    }
+
+    &:not(.tag-disabled) {
+        cursor: pointer;
+    }
+
+    &.tag-xs {
+        min-width: 50px;
+        max-width: 50px;
+    }
+
+    &.tag-sm {
+        min-width: 100px;
+        max-width: 100px;
+    }
+    &.tag-md {
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    &.tag-lg {
+        min-width: 240px;
+        max-width: 240px;
+    }
+
+    &.tag-buttons {
+        padding-right: 30px !important;
+    }
+
+    &.tag-tall {
+        padding: 10px 10px 10px 10px;
+    }
+
+    &.tag-add-new {
+        line-height: 23px;
+        border: #9b9e9e solid 1px;
+        background-color: white;
+        color: black;
+
+        .group-add {
+            display: inline-block;
+            position: absolute;
+            left: 10px;
+            top: 12px;
+        }
+
+        &:hover:not(.disabled) {
+            cursor: pointer;
+            border: 1px solid #4cbee9;
+            background-color: #00a3e0;
+            color: #FFF;
+        }
+    }
+}
+
+.k-invalid + .k-invalid-msg {
+    display: none!important;
+}
+
+fieldset.tip-form-group {
+    border-radius: 3px;
+    padding: 16px;
+    border: 1px solid #e3e3e3;
+    > legend {
+        font-size: small;
+        border: none;
+        padding: 0 8px;
+        margin: 0;
+        width: auto;
+    }
+}

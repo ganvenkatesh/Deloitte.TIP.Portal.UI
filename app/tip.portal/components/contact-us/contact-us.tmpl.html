@@ -1,0 +1,291 @@
+<h1> Contact Us </h1>
+
+
+
+<div class="instructions">
+    <p style="margin-bottom:12px;">You may also contact support via email at {{$ctrl.contactSupportMail}}.</p>
+</div>
+<form name="contactUs" class="tip-form contact-us" novalidate>
+    <div class="row" id="form-content">
+        <div class="col-md-6">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="required" ng-class="$ctrl.isOnbehalf() && $ctrl.isNameEmpty() ? 'label-has-error' : ''">Are
+                    you submitting on behalf of someone else?</label>
+                <div class="radio row" style="min-height: 27px; margin-top: 0px;">
+                    <div class="radio-input">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="onbehalf" value="yes" ng-model="$ctrl.onbehalf.flag">
+                            <span></span>
+                            Yes
+                        </label>
+                    </div>
+                    <div class="secondary-label text-right" ng-show="$ctrl.isOnbehalf()">
+                        <label style="line-height: 25px; padding-left: 0">
+                            Name
+                            <span></span>
+                        </label>
+                    </div>
+                    <div class="input form-inline" ng-show="$ctrl.isOnbehalf()"
+                         ng-class="$ctrl.isOnbehalf() && !$ctrl.isNameEmpty() ? '' : 'has-error'">
+                        <input type="text" name="contactName" class="form-control" ng-model="$ctrl.onbehalf.name"
+                               style="height: 25px;">
+                    </div>
+                </div>
+                <div class="row" ng-if="$ctrl.isOnbehalf() && $ctrl.isNameEmpty()">
+                    <div class="col-xs-12">
+                        <span class="help-block indent">Please enter full name.</span>
+                    </div>
+                </div>
+                <div class="radio" style="min-height: 25px; margin-top: 0;">
+                    <label style="line-height: 25px;">
+                        <input type="radio" name="onbehalf" value="no" ng-model="$ctrl.onbehalf.flag" ng-checked="true">
+                        <span></span>
+                        No
+                    </label>
+                </div>
+            </div>
+            <div class="row" ng-if="">
+                <div class="col-xs-12">
+                    <span class="help-block indent">Please enter full name..</span>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="required"
+                       ng-class="($ctrl.isPhone() && !contactUs.contactPhone.$valid || $ctrl.isEmail() && !contactUs.contactEmail.$valid)? 'label-has-error' : ''">Preferred
+                    Method of Contact</label>
+                <div class="radio row" style="min-height: 27px; margin-top: 0;">
+                    <div class="radio-input">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="contactType" ng-model="$ctrl.contact.type"
+                                   ng-change="$ctrl.contactTypeChanged('phone')" value="phone" ng-checked="true">
+                            <span></span>
+                            Phone
+                        </label>
+                    </div>
+                    <div class="secondary-label"></div>
+                    <div class="input form-inline"
+                         ng-class="contactUs.contactPhone.$dirty && contactUs.contactPhone.$valid ? '' : 'has-error'"
+                         ng-show="$ctrl.isPhone()">
+                        <input type="text" required name="contactPhone"
+                               ng-pattern="/\D*([2-9]\d{2})(\D*)([2-9]\d{2})(\D*)(\d{4})\D*/" class="form-control"
+                               ng-model="$ctrl.contact.phone" style="height: 25px">
+                    </div>
+                </div>
+                <div class="row" ng-if="$ctrl.contact.type === 'phone' && !contactUs.contactPhone.$valid">
+                    <div class="col-xs-12">
+                        <span class="help-block indent">Please enter a valid phone number.</span>
+                    </div>
+                </div>
+                <div class="radio row" style="min-height: 27px; margin-top: 0px;">
+                    <div class="radio-input">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="contact-type" ng-model="$ctrl.contact.type"
+                                   ng-change="$ctrl.contactTypeChanged('email')" value="email">
+                            <span></span>
+                            Email
+                        </label>
+                    </div>
+                    <div class="secondary-label"></div>
+                    <div class="input form-inline"
+                         ng-class="contactUs.contactEmail.$dirty && (!contactUs.contactEmail.$valid || $ctrl.contact.email ==='') ? 'has-error' : ''"
+                         ng-show="$ctrl.isEmail()">
+                        <input type="text" required class="form-control" name="contactEmail"
+                               ng-model="$ctrl.contact.email"
+                               ng-pattern="/^\s*[\w\-\+_]+(\.[\w\-\+_]+)*\@[\w\-\+_]+\.[\w\-\+_]+(\.[\w\-\+_]+)*\s*$/"
+                               style="height: 25px">
+                    </div>
+                </div>
+                <div class="row"
+                     ng-if="$ctrl.contact.type === 'email' && contactUs.contactEmail.$dirty && (!contactUs.contactEmail.$valid || $ctrl.contact.email ==='')">
+                    <div class="col-xs-12">
+                        <span class="help-block indent">Please enter a valid email address.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="required"
+                       ng-class="contactUs.subject.$dirty && $ctrl.isSubjectEmpty() ? 'label-has-error' : ''">Subject</label>
+                <div class="radio row" style="min-height: 27px; margin-top: 0;">
+                    <div class="radio-input" style="margin-bottom: auto">
+                        <label style="line-height: 25px; ">
+                            <input type="radio" name="subject" ng-model="$ctrl.subject.type" value="problem"
+                                   ng-change="$ctrl.subjectTypeChanged('problem')">
+                            <span></span>
+                            Problem
+                        </label>
+                    </div>
+                    <div class="secondary-label text-right" ng-show="$ctrl.isProblem()">
+                        <label style="line-height: 25px; padding-left: 0">
+                            Frequency
+                            <span></span>
+                        </label>
+                    </div>
+                    <div class="input form-inline compact" ng-show="$ctrl.isProblem()">
+                        <select name="requestType" id="requestType" kendo-drop-down-list
+                                k-options="$ctrl.frequencyOptions" ng-model="$ctrl.subject.value"
+                                style="height: 25px;"></select>
+                    </div>
+                </div>
+                <div class="radio row" style="min-height: 27px; margin-top: 0px;">
+                    <div class="radio-input">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="subject" ng-model="$ctrl.subject.type" value="request"
+                                   ng-change="$ctrl.subjectTypeChanged('request')">
+                            <span></span>
+                            Request
+                        </label>
+                    </div>
+                    <div class="secondary-label text-right" ng-show="$ctrl.isRequest()">
+                        <label style="line-height: 25px; padding-left: 0">
+                            Type
+                            <span></span>
+                        </label>
+                    </div>
+                    <div class="input form-inline compact" ng-show="$ctrl.isRequest()">
+                        <select name="requestType" id="request-type" kendo-drop-down-list
+                                k-options="$ctrl.requestTypeOptions" ng-model="$ctrl.subject.value"></select>
+                    </div>
+                </div>
+                <div ng-show="contactUs.subject.$dirty && $ctrl.isSubjectEmpty()" class="row">
+                    <div class="col-xs-12">
+                        <span class="help-block">Please select one of these options.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="required"
+                       ng-class="contactUs.priority.$dirty && !contactUs.priority.$valid ? 'label-has-error' : ''">Priority</label><span></span>
+                <i class="glyphish-info blue-grey icon-xs"
+                   ns-popover
+                   ns-popover-template="priority-information"
+                   ns-popover-trigger="click"
+                   ns-popover-placement="right|top"
+                   ns-popover-theme="ns-popover-tooltip-theme"
+                   style="cursor: pointer; vertical-align: middle;"></i>
+                <div class="radio row" style="min-height: 25px; margin-top: 0;">
+                    <div class="col-md-12">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="priority" ng-model="$ctrl.priority" value="low" uib-tooltip=""
+                                   ng-required="true">
+                            <span></span>
+                            Low
+                        </label>
+                    </div>
+                </div>
+                <div class="radio row" style="min-height: 25px; margin-top: 0;">
+                    <div class="col-md-12">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="priority" ng-model="$ctrl.priority" value="medium"
+                                   ng-required="true">
+                            <span></span>
+
+                            Medium
+
+                        </label>
+                        <p style="font-size: 12px; font-style: italic; padding-left: 60px"
+                           ng-show="$ctrl.priority === 'medium'"></p>
+                    </div>
+                </div>
+                <div class="radio row" style="min-height: 25px; margin-top: 0;">
+                    <div class="col-md-12">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="priority" ng-model="$ctrl.priority" value="high"
+                                   ng-required="true">
+                            <span></span>
+                            High
+                        </label>
+                        <p style="font-size: 12px; font-style: italic; padding-left: 60px"
+                           ng-show="$ctrl.priority === 'high'"></p>
+                    </div>
+                </div>
+                <div class="radio row" style="min-height: 25px; margin-top: 0;">
+                    <div class="col-md-12">
+                        <label style="line-height: 25px;">
+                            <input type="radio" name="priority" ng-model="$ctrl.priority" value="critical"
+                                   ng-required="true">
+                            <span></span>
+                            Critical
+                        </label>
+                        <p style="font-size: 12px; font-style: italic; padding-left: 60px"
+                           ng-show="$ctrl.priority === 'critical'"></p>
+                    </div>
+                </div>
+                <div ng-show="contactUs.priority.$dirty && !contactUs.priority.$valid" class="row">
+                    <div class="col-xs-12">
+                        <span class="help-block">Please select one of these options.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Relevant Product:</label>&nbsp;
+                {{$ctrl.moduleName}}
+            </div>
+            <div class="form-group">
+                <label class="required"
+                       ng-class="contactUs.message.$dirty && $ctrl.isMessage() ? 'label-has-error' : ''">Message</label>
+                <p ng-show="$ctrl.isProblem()">To expedite resolution, please include the following information: steps
+                    to reproduce, exact wording of error message (if known), and browser name/version.</p>
+                <p ng-show="$ctrl.isRequest() || $ctrl.isSubjectEmpty()">Enter as much information as possible.</p>
+                <textarea
+                    ng-class="contactUs.message.$dirty && $ctrl.isMessage() ? 'k-invalid' : ''"
+                    ng-model="$ctrl.message"
+                    name="message"
+                    class="form-control"
+                    style="width: 100%; height: 100px;"
+                    ng-required="true"
+                ></textarea>
+                <div ng-show="contactUs.message.$dirty && $ctrl.isMessage()" class="row">
+                    <div class="col-xs-12">
+                        <span class="help-block">Please summarize the reason for requesting support.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Attach Files</label>
+                <p ng-show="$ctrl.isProblem()">To expedite resolution, please attach screenshot of error, files used for
+                    import, reports that were generated, user guide instructions that were followed, etc. (if
+                    available).</p>
+                <p ng-show="$ctrl.isRequest() || $ctrl.isSubjectEmpty()">Upload screenshots, reports, or other
+                    documentation related to your message.</p>
+                <tip-upload on-upload="$ctrl.getUploadedFiles(files)" in-progress="$ctrl.getProgress(inProgress)"
+                            types="$ctrl.types" size="$ctrl.size" amount="$ctrl.amount"></tip-upload>
+            </div>
+        </div>
+    </div>
+    <input type="submit" ng-if="$ctrl.inProgress" value="Submit" class="btn btn-primary btn-disabled pull-right">
+    <input type="submit" ng-if="!$ctrl.inProgress" value="Submit" class="btn btn-primary pull-right"
+           ng-click="$ctrl.submit()">
+</form>
+
+<script type="text/ng-template" id="priority-information">
+    <div class="triangle"></div>
+    <div class="ns-popover-tooltip">
+        <div class="popover-content">
+            <ul>
+                <li>
+                    <div style="font-weight: bold">Low:</div>
+                    Inquiry regarding a routine technical issue; information requested on application capabilities,
+                    navigation, installation or configuration; bug affecting a small number of users. Acceptable
+                    workaround available.
+                </li>
+                <li>
+                    <div style="font-weight: bold">Medium:</div>
+                    There is a partial, non-critical functionality impairment of the service with a medium-to-low impact
+                    on the business. A short-term workaround is available, but not scalable.
+                </li>
+                <li>
+                    <div style="font-weight: bold">High:</div>
+                    Major functionality is impacted or significant performance degradation is experienced. The situation
+                    is causing a high impact to portions of the business operations and no reasonable workaround exists.
+                </li>
+                <li>
+                    <div style="font-weight: bold">Critical:</div>
+                    A critical production issue that severely impacts the use of the application. The situation halts
+                    business operations and no procedural workaround exists.
+                </li>
+            </ul>
+        </div>
+    </div>
+</script>

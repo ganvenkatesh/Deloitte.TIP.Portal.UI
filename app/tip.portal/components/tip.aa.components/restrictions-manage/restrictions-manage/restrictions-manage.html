@@ -1,0 +1,100 @@
+<div class="modal-dialog modal-lg restrictions-module">
+    <div class="modal-content restrictions-manage">
+        <div class="modal-header">
+            <h1 ng-if="readOnly" class="modal-title">{{kendoWindowTitle}} (Read only)</h1>
+            <h1 ng-if="!readOnly" class="modal-title">{{kendoWindowTitle}}</h1>
+            <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+        </div>
+        <div class="modal-body tab-content">
+            <div class="form-horizontal k-edit-form-container" ng-show="!loadingError.isError">
+                <div class="row entity-select" has-error-block>
+                    <div class="form-control-label" ng-show="modeAddNew">
+                        <label class="required">{{relatedEntityTitle}}</label>
+                    </div>
+
+
+                    <div class="entity-container" ng-if="entityComponent" ng-include="entityComponent"></div>
+
+
+                </div>
+                <div class="row restrictions" ng-show="modeAddNew ? selectedEntity.value : true">
+                    <div ng-show="!validations.entity" class="validationDisabler"></div>
+                    <div class="left col-xs-6">
+                        <div class="restrictions_wrap">
+                            <label>Restrictions Available:</label>
+                            <div class="type-selector">
+                                <div class="form-control-label">
+                                    <label for="moduleName">Restriction Type</label>
+                                </div>
+                                <div class="k-edit-field1">
+                                    <select kendo-drop-down-list
+                                            k-ng-disabled="!validations.entity"
+                                            k-options="securableSetTypesOptions"
+                                            k-ng-model="selectedType">
+                                    </select>
+                                </div>
+                                <i ng-if="searchText"
+                                   class="glyphish-info blue-grey icon-xs pull-right"
+                                   tooltip-placement="top"
+                                   uib-tooltip="{{searchText}}">
+                                </i>
+                            </div>
+                            <tip-grid widget-id="commonManagerGrid"
+                                      selected-rows="selectedRows"
+                                      selected-checkboxes-def="selectedCheckboxes"
+                                      ng-disabled="!validations.entity"
+                                      grid-data-source="commonDataSources"
+                                      options="commonOptions"
+                                      presets="presets"></tip-grid>
+                        </div>
+
+                        <div class="copy_button btn" ng-click="addChecked()"
+                             ng-disabled="!validations.entity || readOnly"
+                             title="Add Restrictions of selected type">
+                            <i class="glyphish-arrow-right-filled icon-xs group-add"></i>
+                        </div>
+                    </div>
+                    <div class="right col-xs-6">
+                        <label class="restrictions-list-label">Restrictions Assigned:</label>
+                        <div class="row restriction-tags">
+                            <div ng-if="restrictionsSimpleList.length == 0">
+                                No restrictions assigned yet!<br/>
+                                <small>Note: Restrictions are optional</small>
+                            </div>
+
+                            <div kendo-tree-view="treeIDS"
+                                 k-data-source="treeData">
+                                <div k-template class="assigned-restrictions-table">
+                                    <span ng-if="dataItem.isHeader">{{dataItem.name}}</span>
+                                    <div ng-if="dataItem.isBody">
+                                        <tip-grid widget-id="{{dataItem.id}}"
+                                                  grid-data-source="dataItem.dataSource"
+                                                  options="getOptions(dataItem.options)"
+                                                  presets="dataItem.presets">
+                                        </tip-grid>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal" ng-show="loadingError.isError">
+                {{loadingError.message}}
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="form-buttons group-button pull-right">
+                <button class="btn btn-secondary form-button" ng-click="closeWindow()"
+                        popover-is-open="cancelPopoverShow" popover-placement="top" uib-popover="{{cancelPopoverText}}"
+                        popover-class="popover-alert-warning" popover-trigger="none">
+                    Cancel
+                </button>
+                <button class="btn btn-primary form-button" ng-disabled="applyBtnDisabled"
+                        ng-click="saveRestrictions()">
+                    {{nameUpdateBtn}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

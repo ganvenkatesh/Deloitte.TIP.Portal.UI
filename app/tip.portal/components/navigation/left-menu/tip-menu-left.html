@@ -1,0 +1,36 @@
+<div class="left-sidebar">
+	<a ng-class="{'glyphish-close': sidebarLeftOpen, 'glyphish-burger' : !sidebarLeftOpen}" class="nav-toggle icon-xs" href="#" ng-click="toggleLeftMenuState()"><span></span></a>
+
+	<ul ng-if="sidebarLeftOpen" class="left-sidebar-content" tip-isolate-scrolling>
+		<li ng-repeat="option in tipLeftMenuOptions" class="row" ng-if="hasPermissions(option)">
+            <span ng-hide="option.tipHideSectionTitle" class="left-menu-icon" ng-class="{'glyphish-arrow-down-filled col-xs-1' : !isLeftMenuCollapsed[option.sectionTitle], 'glyphish-arrow-right-filled col-xs-1' : !!isLeftMenuCollapsed[option.sectionTitle]}" ng-click="toggleLeftMenuGroupState($event, option)"></span>
+			<span ng-hide="option.tipHideSectionTitle" class="col-xs-9 left-menu-title"
+			      uib-tooltip="{{option.title}}"
+						tooltip-enable="{{option.showTooltip && option.title.length > 46}}"
+			      tooltip-class="left-menu-tooltip"
+			      tooltip-append-to-body="true">
+
+                {{option.title}}
+			</span>
+
+			<ul ng-hide="!!isLeftMenuCollapsed[option.sectionTitle]" class="col-xs-12" style="padding-left: 14px">
+				<li ng-if="(angular.isUndefined(menuItem.showIfOpened) || !menuItem.showIfOpened || (menuItem.showIfOpened && currentState.name === menuItem.sref)) && hasPermissions(menuItem)"
+				    ng-repeat="menuItem in option.elements"
+				    ng-class="{selected: (currentState.name === menuItem.sref && isMenuItemSelected(menuItem)) , onelevel: option.tipHideSectionTitle}"
+				    uib-tooltip-html="'{{menuItem.title}}'"
+						tooltip-enable="{{option.showTooltip && menuItem.title.length > 23}}"
+				    tooltip-class="left-menu-tooltip"
+						tooltip-append-to-body="true">
+					<div class="left-menu-L3-container">
+                        <a class="left-menu-L3-link"
+                           ng-if="menuItem.visible !== false && menuItem.link !== '' && menuItem.sref === undefined || menuItem.sref === ''"
+                           ng-attr-href="{{menuItem.link}}" ng-disabled="menuItem.enable === false">{{menuItem.title}}</a>
+                        <a class="left-menu-L3-link"
+                           ng-if="menuItem.visible !== false && menuItem.sref !== '' && menuItem.link === undefined || menuItem.link === ''"
+                           ng-click="menuItem.enable !== false && itemSelect(menuItem)" ng-disabled="menuItem.enable === false">{{menuItem.title}}</a>
+                    </div>
+				</li>
+			</ul>
+		</li>
+	</ul>
+</div>

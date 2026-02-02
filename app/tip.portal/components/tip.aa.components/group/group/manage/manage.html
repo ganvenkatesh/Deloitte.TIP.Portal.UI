@@ -1,0 +1,158 @@
+<div kendo-window="assignParentGroupsWindow" k-options="assignParentGroupsOptions"></div>
+<div kendo-window="assignUsersWindow" k-options="assignUsersWindow"></div>
+
+<h1>Group Details: {{selectedGroup.name}}</h1>
+<uib-tabset active="activeTabIndex">
+    <uib-tab index="0" heading="Group Information">
+        <form>
+            <div class="row tip-form-group manage-group-name-field-row" has-error-block>
+                <div class="col-xs-2 form-control-label">
+                    <label>Group Name</label>
+                </div>
+                <div class="col-xs-5">
+                    <input type="text" class="form-control" name="groupName"
+                           ng-model="selectedGroup.name"
+                           tip-aa-validation="manageGroupValidation"
+                           tip-aa-required-msg="Group Name is required."
+                           tip-aa-max-val="200"
+                           tip-aa-max-msg="Group Name can contain maximum of 200 characters.">
+                </div>
+            </div>
+
+            <div class="row tip-form-group manage-group-name-field-row" has-error-block>
+                <div class="col-xs-2 form-control-label">
+                    <label>Client Name</label>
+                </div>
+                <div class="col-xs-5">
+                    <input type="text" class="form-control" name="groupName"
+                           ng-value="selectedGroup.clients && selectedGroup.clients[0] && selectedGroup.clients[0].name || selectedGroup.id && 'N/A'"
+                           ng-disabled="true">
+                </div>
+            </div>
+
+            <div class="row tip-form-group manage-group-name-field-row" has-error-block>
+                <div class="col-xs-2 form-control-label">
+                    <label>Module</label>
+                </div>
+                <div class="col-xs-5">
+                    <input type="text" class="form-control" name="groupName"
+                           ng-value="moduleName || selectedGroup.id && 'N/A'"
+                           ng-disabled="true">
+                </div>
+            </div>
+
+        </form>
+    </uib-tab>
+    <uib-tab index="1" heading="Users">
+        <form>
+            <div class="row">
+                <div class="col-md-12 group-controls-header">
+                    <h2 class="title">
+                        Users
+                    </h2>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <div class="row tip-form-group">
+                    <div class="col-xs-12">
+                        <tip-aa-assign-users users="users.list" client-id="group.client.clientData.id"
+                                             modules="authStatementsModules"></tip-aa-assign-users>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+    <uib-tab index="2" heading="Parent Groups" ng-show="!isNDUandNotTA">
+        <form>
+            <div class="row" ng-if="(groups|filter:isGlobalGroup).length > 0 || !selectedGroup.moduleId">
+                <div class="col-md-12 group-controls-header">
+                    <h2 class="title">
+                        Global parent groups
+                    </h2>
+                </div>
+            </div>
+            <div class="form-group-controls-container" ng-if="(groups|filter:isGlobalGroup).length > 0 || !selectedGroup.moduleId">
+                <div class="well">
+                    <span ng-repeat="groupItem in groups | filter: isGlobalGroup | orderBy: 'name'"
+                          class="tip-tag tag-md tag-tall tag-buttons tag-disabled">
+                        <span class="group-name" title="{{groupItem.name}}">{{groupItem.name}}
+                            <i ng-if="!isGlobalNonClientGroup(groupItem)"
+                               class="glyphish-plus-filled icon-xs group-remove"
+                               ng-click="removeGroup(groupItem.id)"></i>
+                        </span>
+                    </span>
+                    <span class="tip-tag tag-md tag-tall tag-buttons tag-add-new" ng-click="assignGroups()"
+                          ng-if="group.client && group.client.clientData">
+                        <span class="group-add-text">
+                            <i class="glyphish-plus-filled icon-xs group-add"></i>
+                             Add New
+                        </span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="row" ng-if="(groups|filter:isModularGroup).length > 0 || selectedGroup.moduleId">
+                <div class="col-md-12 group-controls-header">
+                    <h2 class="title">
+                        Module parent groups
+                    </h2>
+                </div>
+            </div>
+            <div class="form-group-controls-container" ng-if="(groups|filter:isModularGroup).length > 0 || selectedGroup.moduleId">
+                <div class="well">
+                    <span ng-repeat="groupItem in groups | filter: isModularGroup | orderBy: 'name'"
+                          class="tip-tag tag-md tag-tall tag-buttons tag-disabled">
+                        <span class="group-name" title="{{groupItem.name}}">{{groupItem.name}}
+                            <i ng-if="!isModularClientGroup(groupItem)"
+                               class="glyphish-plus-filled icon-xs group-remove"
+                               ng-click="removeGroup(groupItem.id)"></i>
+                        </span>
+                    </span>
+                    <span class="tip-tag tag-md tag-tall tag-buttons tag-add-new" ng-click="assignGroups()"
+                          ng-if="!group.client || !group.client.clientData">
+                        <span class="group-add-text">
+                            <i class="glyphish-plus-filled icon-xs group-add"></i>
+                             Add New
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+    <uib-tab index="3" heading="Roles" ng-show="!isNDUandNotTA">
+        <form>
+            <div class="row">
+                <div class="col-xs-12">
+                    <label class="control-label">Select modules to assign roles from these modules</label>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <select kendo-multi-select multiple="multiple" k-options="modulesOptions"
+                        k-rebind="modulesOptions" k-ng-model="selectedModules.list"
+                        ng-disabled="!group.client.clientData || modules.length === 1">
+                </select>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <label class="control-label">Roles</label>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <div class="well">
+                    <tip-aa-manage-roles assign-roles-modules="assignRolesModules" rm-roles="RMRoles"
+                                         get-manage-restriction-message="getManageRestrictionMessage"
+                                         has-non-deloitte-users="hasNonDeloitteUsers"></tip-aa-manage-roles>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+</uib-tabset>
+
+<div class="form-buttons group-button pull-right">
+    <button class="btn btn-secondary" ng-disabled="disabledActions" ng-if="hasChanges()" ng-click="goBack()">Cancel
+    </button>
+    <button class="btn btn-secondary" ng-disabled="disabledActions" ng-if="!hasChanges()" ng-click="goBack()">Close
+    </button>
+    <button class="btn btn-primary" ng-disabled="disabledActions || !hasChanges()" ng-click="updateGroup()">Update
+    </button>
+</div>

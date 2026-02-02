@@ -1,0 +1,38 @@
+<div ng-controller="tip.portal.components.aa.user-manage.AssignGroupsController" class="deloitte-user-popup">
+    <div class="modal-header">
+        <h1 class="modal-title">Add a Group</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row col-xs-5" ng-if="!assignGroupsRunOptions.hideModuleSelector">
+            <div class="k-edit-label">
+                <label for="modules">Choose a Module</label>
+            </div>
+            <div class="k-edit-field" data-test="assign-to-modules">
+                <select kendo-drop-down-list
+                        k-options="modulesOptions"
+                        k-rebind="modulesOptions"
+                        k-ng-model="modulesSelected.id"
+                        class="module-select"></select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid
+                    id="groupAssignGrid"
+                    widget-id="listGroupsGrid"
+                    popover-is-open="groupsSelectionIssue.value" popover-placement="top"
+                    popover-class="popover-alert-warning"
+                    uib-popover="{{groupsSelectionIssue.text}}" popover-trigger="none"
+                    grid-data-source="listGroupstDataSource"
+                    options="listGroupsOptions"
+                    selected-rows="selectedGroupRows"></tip-grid>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="closeWindow()">Cancel</button>
+        <button class="btn btn-primary" ng-click="addGroups()">Add</button>
+    </div>
+</div>

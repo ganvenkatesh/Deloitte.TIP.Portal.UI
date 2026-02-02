@@ -1,0 +1,278 @@
+<div kendo-window="assignGroupsWindow" k-options="assignGroupsOptions"></div>
+
+<h1>Deloitte User Profile: {{userDetails.firstName}} {{userDetails.lastName}} {{userDetails.email ? '(' +
+    userDetails.email + ')' : ''}}
+    <i class="glyphish-info blue-grey icon-xs pull-right"
+       tooltip-placement="left"
+       uib-tooltip="Changes on “Groups” and “Users” tabs are saved every time you press Apply on popup.
+       Changes on “User Information” tab are not saved automatically,
+       make sure to use Update button if you made any changes.">
+    </i>
+</h1>
+
+<uib-tabset active="activeTabIndex">
+    <uib-tab index="0" heading="User Information">
+        <form>
+            <!--User Information controls group-->
+            <div class="form-group-controls-container">
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>User Name:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="userName" ng-disabled="true"
+                               value="{{userDetails.userName}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>First Name:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="k-input form-control" name="firstName" ng-disabled="true"
+                               value="{{userDetails.firstName}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Last Name:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="k-input form-control" name="lastName" ng-disabled="true"
+                               value="{{userDetails.lastName}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>User Email</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="k-input form-control" name="email" ng-disabled="true"
+                               value="{{userDetails.email}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Tip User</label>
+                    </div>
+                    <div class="col-xs-8 radio">
+                        <label class="col-xs-3">
+                            <input type="radio" name="isTipUser" ng-click="isTipUserChange(true)"
+                                   ng-checked="userDetails.isTipUser"
+                                   ng-disabled="userDetails.isTipUser"
+                                   ng-class="userDetails.isTipUser? 'disabled' : ''"/>
+                            <span ng-class="userDetails.isTipUser? 'disabled' : ''"></span>
+                            Yes
+                        </label>
+                        <label class="col-xs-3">
+                            <input type="radio" name="isTipUser" ng-click="isTipUserChange(false)"
+                                   ng-checked="!userDetails.isTipUser"
+                                   ng-disabled="userDetails.isTipUser"
+                                   ng-class="userDetails.isTipUser? 'disabled' : ''"/>
+                            <span ng-class="userDetails.isTipUser? 'disabled' : ''"></span>
+                            No
+                        </label>
+                    </div>
+                </div>
+                <div class="row tip-form-group" ng-if="userDetails.isTipUser">
+                    <div class="col-xs-2 form-control-label">
+                        <label>User Status</label>
+                    </div>
+                    <div class="col-xs-8 radio">
+                        <label class="col-xs-3">
+                            <input type="radio" name="isUserEnabled" ng-click="setUserEnabled(1)"
+                                   ng-checked="userDetails.statusCode === 1"/>
+                            <span></span>
+                            Enabled
+                        </label>
+                        <label class="col-xs-3">
+                            <input type="radio" name="isUserEnabled" ng-click="setUserEnabled(2)"
+                                   ng-checked="userDetails.statusCode !== 1"/>
+                            <span></span>
+                            Disabled
+                        </label>
+                    </div>
+                </div>
+                <br><br>
+                <div>
+                    <label>Users should only be marked as Tip Admin if it is absolutely essential. For most cases the Module Admin role allows for management of the module. All Tip Admin requests need a SNOW ticket and should be fulfilled by TTO support.</label>
+                </div>
+                <div class="row tip-form-group" ng-if="userDetails.isTipUser">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Tip Admin</label>
+                    </div>
+                    <div class="col-xs-8 radio">
+                        <label class="col-xs-3">
+                            <input type="radio" name="isTipAdmin" ng-click="isTipAdminChange(true)"
+                             ng-model="userDetails.isTipAdmin" ng-value="true"
+                             ng-disabled="userDetails.isTipAdmin == true"/>
+                            <span></span>
+                            Yes
+                        </label>
+                        <label class="col-xs-3">
+                            <input type="radio" name="isTipAdmin" ng-click="isTipAdminChange(false)"
+                             ng-model="userDetails.isTipAdmin" ng-value="false"
+                             ng-disabled="userDetails.isTipAdmin == false"/>
+                            <span></span>
+                            No
+                        </label>
+                    </div>
+                </div>
+                <br>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Country Code:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="userCountry" ng-disabled="true"
+                               value="{{userDetails.countryCode}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Office:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="userOffice" ng-disabled="true"
+                               value="{{userDetails.office}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Department:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="userDepartment" ng-disabled="true"
+                               value="{{userDetails.department}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Title:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="userTitle" ng-disabled="true"
+                               value="{{userDetails.title}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group form-buttons group-button">
+                    <button class="btn btn-secondary" ng-click="cancelCustomChanges()" ng-disabled="!hasChanges()">
+                        Cancel
+                    </button>
+                    <button class="btn btn-primary form-button" ng-click="updateItem()"
+                            ng-disabled="disabledActions || !hasChanges() || !userDetails.isTipUser">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+    <uib-tab index="1" disable="!userDetails.isTipUser || userDetails.isTipAdmin || hasChanges()"
+             heading="Modules and Groups">
+        <form>
+            <!--Modules sections-->
+            <div class="row">
+                <div class="col-xs-12">
+                    <label class="control-label">Modules</label>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <div class="form-group">
+                    <select kendo-multi-select="moduleSelect" k-options="modulesOptions"
+                            k-ng-model="selectedModules.list" k-on-change="modulesMultiSelectChange()"></select>
+                </div>
+            </div>
+
+            <tip-grid
+                id="groupsGrid"
+                ng-if="isUserLoaded"
+                presets="groupsPresets"
+                widget-id="0501c47b-b55e-47b2-b8b8-3e355f87096b"
+                grid-data-source="groupsDataSource"
+                options="groupsOptions">
+            </tip-grid>
+        </form>
+    </uib-tab>
+    <uib-tab index="2" ng-if="!hideRoles" disable="!userDetails.isTipUser || userDetails.isTipAdmin || hasChanges()"
+             heading="Roles assignment">
+        <form ng-if="isUserLoaded">
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>Choose a Module for Role assignment</label>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <div class="form-group">
+                    <select kendo-drop-down-list
+                            k-options="moduleSelectOptions"
+                            k-rebind="moduleSelectOptions"
+                            k-ng-model="modelForRoleSelectedId"
+                            k-data-source="moduleSelectDataSource"
+                            class="module-select">
+                    </select>
+                    <button class="btn btn-primary form-button" ng-click="assignRole()"
+                            ng-disabled="!modelForRoleSelectedId">
+                        Assign Role
+                    </button>
+                </div>
+            </div>
+
+            <tip-grid
+                id="rolesGrid"
+                presets="rolesPresets"
+                widget-id="8d5438f9-40bb-4bfd-b45a-08183d361ec7"
+                grid-data-source="rolesDataSource"
+                options="rolesOptions">
+            </tip-grid>
+        </form>
+    </uib-tab>
+    <uib-tab index="3" heading="Recent Audit History" disable="hasChanges()">
+        <form>
+            <!--History controls group-->
+            <div class="form-group-controls-container">
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Created On</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="createdOn" ng-disabled="true"
+                               value="{{userDetails.createdOn}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Created By</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="createBy" ng-disabled="true"
+                               value="{{userDetails.createdByName}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Last Modified On</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="modifiedOn" ng-disabled="true"
+                               value="{{userDetails.lastModifiedOn}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Last Modified By</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="modifiedBy" ng-disabled="true"
+                               value="{{userDetails.lastModifiedByName}}">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+</uib-tabset>
+<div class="form-buttons group-button pull-right">
+    <button class="btn btn-secondary" ng-click="cancelChanges()" ng-disabled="disabledActions">
+        Close
+    </button>
+</div>

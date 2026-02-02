@@ -1,0 +1,35 @@
+﻿/*Tiles styling begins here*/
+.tile-wrapper{
+    @extend .border;
+    background-color: $white;
+    color: $black;
+    @include border-radius(3px);
+    padding: 10px;
+    margin: 0 0 20px 0;
+    height: 145px;
+    @include center-hv;
+    white-space: normal;
+    &:hover{
+        color: $black;
+        background-color: $tile-hover-color;
+        cursor: pointer;
+    }
+    .icon-xlg{
+        font-size: 53px;
+        color: $blue-33;
+    }
+    div{
+        .tile-heading{
+            height: 33px;
+            overflow: hidden;
+            h5{
+                font-family: 'Open Sans SemiBold';
+                font-size: 14px;
+                margin-top: 0;
+                margin-bottom: 0;
+                height: 33px;
+            }
+        }
+    }
+}
+/*Tiles styling ends here*/

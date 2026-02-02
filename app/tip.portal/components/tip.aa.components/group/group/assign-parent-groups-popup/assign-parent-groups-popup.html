@@ -1,0 +1,20 @@
+<div ng-controller="tip.portal.components.aa.group.AssignParentGroupController" class="deloitte-user-popup add-parent-group-popup">
+    <div class="modal-header">
+        <h1 class="modal-title">Add Parent Group</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid   widget-id="listGroupsGrid"
+                            grid-data-source="listGroupstDataSource"
+                            options="listGroupsOptions"
+                            selected-rows="selectedGroupRows"></tip-grid>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="closeWindow()">Cancel</button>
+        <button class="btn btn-primary" ng-click="addGroups()">Update</button>
+    </div>
+</div>

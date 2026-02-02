@@ -1,0 +1,91 @@
+<div ng-controller="tip.portal.components.aa.user-manage.CiamInviteController">
+    <div class="modal-header">
+        <h1 class="modal-title">CIAM Invite</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row tip-form-group">
+            <div class="col-xs-5 form-control-label">
+                <label>Preferred language</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-drop-down-list
+                        style="width: 100%;"
+                        k-options="languageOptions"
+                        k-ng-model="invite.preferredLanguage">
+                </select>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-5 form-control-label">
+                <label>Send CIAM invitation email <i class="glyphish-info blue-grey" tooltip-placement="right"
+                        uib-tooltip="Yes-To send default registration email. No -To recieve user registration link and send registration email by some other means ">
+                    </i></label>
+            </div>
+            <div class="col-xs-7 radio">
+                <label class="col-xs-4">
+                    <input type="radio" ng-model="invite.sendEmail" name="ciamUser.sendEmail" ng-value="true" />
+                    <span></span>
+                    Yes
+                </label>
+                <label class="col-xs-4">
+                    <input type="radio" ng-model="invite.sendEmail" name="ciamUser.sendEmail" ng-value="false" />
+                    <span></span>
+                    No
+                </label>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-5 form-control-label">
+                <label>Inline migration <i class="glyphish-info blue-grey " tooltip-placement="right"
+                        uib-tooltip="When user has not setup the account yet and tried accessing the application. Yes - Users will be presented with inline
+                                    on-boarding screens to setup their profile and when selected No- They would be shown an error that the account does not exist">
+                    </i> </label>
+            </div>
+            <div class="col-xs-7 radio">
+                <label class="col-xs-4">
+                    <input type="radio" ng-model="invite.migrated" name="ciamUser.migrated" ng-value="true" />
+                    <span></span>
+                    Yes
+                </label>
+                <label class="col-xs-4">
+                    <input type="radio" ng-model="invite.migrated" name="ciamUser.migrated" ng-value="false" />
+                    <span></span>
+                    No
+                </label>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-5 form-control-label">
+                <label>Create User In CIAM <i class="glyphish-info blue-grey " tooltip-placement="right"
+                    uib-tooltip="Yes - Create user in CIAM, No - Create user only in TIP">
+                </i> </label>
+            </div>
+            <div class="col-xs-7 radio">
+                <label class="col-xs-4">
+                    <input type="radio" ng-model="invite.createUserInCiam" name="ciamUser.createUserInCiam" ng-value="true" />
+                    <span></span>
+                    Yes
+                </label>
+                <label class="col-xs-4">
+                    <input type="radio" ng-model="invite.createUserInCiam" name="ciamUser.createUserInCiam" ng-value="false" />
+                    <span></span>
+                    No
+                </label>
+                </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-5"></div>
+                    <div class="col-xs-7"><label class="error-message invalid"
+                        ng-if="(invite.migrated == true || invite.sendEmail == true)&& invite.createUserInCiam == false">Create
+                        user in CIAM should be true if SendEmail/Inline migration is true</label>
+                    </div>
+                </div>
+                </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="closeWindow()">Cancel
+        </button>
+        <button class="btn btn-primary"  ng-click="send()"  ng-disabled="(invite.migrated == true || invite.sendEmail == true)&& invite.createUserInCiam == false" data-test="ok-btn">Ok
+        </button>
+    </div>
+</div>

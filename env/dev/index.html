@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Tax Portal</title>
+    <base href="/"/>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAQAABILAAASCwAAAAAAAAAAAAAAAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8BAQH/AgIC/wICAv8DAwP/BAQE/wEBAf8AAAD/AAIC/wACAv8AAQD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/AQEB/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8DAwP/AAAA/3h4eP/IyMj/wcHB/7a2tv9paWn/CAgI/wAAAP8UX0T/GXxY/wILCP8AAAD/AAEB/wAAAP8AAAD/BAQE/wAAAP+hoaH//////+vr6//09PT//////6+srf8CEAv/J8SM/y3gn/8MPiz/AAAA/wEDAv8AAAD/AAAA/wQEBP8AAAD/nJyc//////9NTU3/AwMD/9XW1v//////SEVG/wRMMv8beVf/AgkH/wAAAP8AAQH/AAAA/wAAAP8EBAT/AAAA/56env//////VVVV/wAAAP+JiYn//////3t7e/8AAAD/BAQE/wAAAP8AAAD/AAAA/wAAAP8AAAD/BAQE/wAAAP+enp7//////1VVVf8AAAD/iYmJ//////9/f3//AAAA/wUHBv8AAQD/AAAA/wAAAP8AAAD/AAAA/wQEBP8AAAD/nJyc//////9UVFT/DQ0N/9bW1v//////UVFR/wAAAP8DAwP/AAAA/wAAAP8AAAD/AAAA/wAAAP8EBAT/AAAA/6Ghof//////+Pj4//z8/P//////tra2/wICAv8AAAD/AQEB/wAAAP8AAAD/AAAA/wAAAP8AAAD/AgIC/wAAAP9nZ2f/rKys/6SkpP+dnZ3/XV1d/wgICP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8CAgL/AQEB/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wICAv8EBAT/BAQE/wQEBP8EBAT/AQEB/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==" rel="icon" type="image/x-icon" />
+
+    <link rel="stylesheet" href="bower_components/html5-boilerplate/dist/css/normalize.css">
+    <link rel="stylesheet" href="bower_components/html5-boilerplate/dist/css/main.css">
+    <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="bower_components/kendo-ui/styles/kendo.common.min.css" />
+    <link rel="stylesheet" href="bower_components/kendo-ui/styles/kendo.metro.min.css" />
+    <link rel="stylesheet" href="bower_components/TipUI/tipui/styles/tipui.css" />
+    <link rel="stylesheet" href="bower_components/Deloitte.TIP.AA.Client.UI/css/loader.min.css" />
+    <link rel="stylesheet" href="bower_components/Deloitte.TIP.Portal.UI/assets/styles/app.min.css">
+
+</head>
+<body ng-app="tip.portal">
+    <div class="wrapper">
+        <div ui-view="top"></div>
+        <div ui-view="left"></div>
+        <div ui-view></div>
+    </div>
+    <div class="footer-position" ui-view="footer"></div>
+    <tip-toaster-msg></tip-toaster-msg>
+
+
+    <script src="tip.env.js"></script>
+    <script src="bower_components/jquery/dist/jquery.js"></script>
+    <script src="bower_components/angular/angular.js"></script>
+    <script src="bower_components/angular-sanitize/angular-sanitize.js"></script>
+    <script src="bower_components/angular-animate/angular-animate.js"></script>
+    <script src="bower_components/angular-ui-router/release/angular-ui-router.js"></script>
+    <script src="bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
+    <script src="bower_components/angular-tiny-eventemitter/dist/angular-tiny-eventemitter.js"></script>
+    <script src="bower_components/nsPopover/src/nsPopover.js"></script>
+    <script src="bower_components/lodash/lodash.js"></script>
+    <script src="bower_components/oclazyload/dist/ocLazyLoad.js"></script>
+    <script src="bower_components/angular-mocks/angular-mocks.js"></script>
+    <script src="bower_components/ng-currency/dist/ng-currency.js"></script>
+    <script src="bower_components/kendo-ui/js/kendo.all.min.js"></script>
+    <script src="bower_components/jszip/dist/jszip.min.js"></script>
+    <script src="bower_components/TipUI/tipui/tipui.dev.js"></script>
+    <script src="bower_components/Deloitte.TIP.AA.Client.UI/angular-oidc-token-manager.min.js"></script>
+    <script src="bower_components/Deloitte.TIP.AA.Client.UI/libs/oidc-token-manager.min.js"></script>
+    <script src="bower_components/Deloitte.TIP.Portal.UI/js/app.js"></script>
+    <script src="tip.portal.config.js"></script>
+
+
+</body>
+</html>

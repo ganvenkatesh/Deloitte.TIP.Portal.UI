@@ -1,0 +1,13 @@
+<div ng-if="modeAddNew" class="modeSelectEntity" data-test="selected-entity"
+    popover-is-open="selectedEntityIssue.value"
+    popover-placement="right"
+    popover-class="popover-alert-warning"
+    uib-popover="{{selectedEntityIssue.text}}"
+    popover-trigger="none"
+    title="{{selectedEntity.value && selectedEntity.value.name}}">
+    <select kendo-combo-box
+            k-options="entityOptions"
+            k-ng-model="selectedEntity.value"
+            style="width: 100%">
+    </select>
+</div>

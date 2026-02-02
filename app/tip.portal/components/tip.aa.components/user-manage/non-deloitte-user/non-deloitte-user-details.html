@@ -1,0 +1,462 @@
+<div kendo-window="assignGroupsWindow" k-options="assignGroupsOptions"></div>
+<div kendo-window="ciamInviteWindow" k-options="ciamInviteOptions"></div>
+
+<h1>Non-Deloitte User Profile: {{userDetails.firstName}} {{userDetails.lastName}} {{userDetails.email ? '(' +
+    userDetails.email + ')' : ''}}
+    <i class="glyphish-info blue-grey icon-xs pull-right"
+       tooltip-placement="left"
+       uib-tooltip="Changes on “Groups” and “Users” tabs are saved every time you press Apply on popup.
+       Changes on “User Information” tab are not saved automatically,
+       make sure to use Update button if you made any changes.">
+    </i>
+</h1>
+<uib-tabset active="activeTabIndex">
+    <uib-tab index="0" heading="User Information">
+        <form>
+            <!--User Information controls group-->
+            <div class="form-group-controls-container"> 
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Client</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="clientName" ng-disabled="true"
+                               value="{{userDetails.clientName}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>User Name</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="k-input form-control" name="userName" ng-disabled="true"
+                               value="{{userDetails.userName}}">
+                    </div>
+                </div>
+
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Provider</label>
+                    </div>
+                    <div ng-class="hasManageProviderPermission ? 'col-xs-3' : 'col-xs-5'">
+                        <input type="text" class="k-input form-control" name="provider" ng-disabled="true"
+                               value="{{userDetails.provider}}">
+                    </div>
+                </div>
+
+                <div class="row tip-form-group" has-error-block>
+                    <div class="col-xs-2 form-control-label required">
+                        <label>First Name</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text"
+                               class="k-input form-control"
+                               name="firstName"
+                               ng-model="userEditableFields.firstName"
+                               tip-aa-validation="nonDeloitteUserEditValidation"
+                               tip-aa-required-msg="First Name is required."
+                               tip-aa-max-val="200"
+                               tip-aa-max-msg="First Name can contain maximum of 200 characters"
+                               tip-aa-pattern-val="^([a-zA-Z0-9 ]*)$"
+                               tip-aa-pattern-msg="Firstname can contain only alphabets and numbers" >
+                    </div>
+                </div>
+                <div class="row tip-form-group" has-error-block>
+                    <div class="col-xs-2 form-control-label required">
+                        <label>Last Name</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text"
+                               class="k-input form-control"
+                               name="lastName"
+                               ng-model="userEditableFields.lastName"
+                               tip-aa-validation="nonDeloitteUserEditValidation"
+                               tip-aa-required-msg="Last Name is required."
+                               tip-aa-max-val="200"
+                               tip-aa-max-msg="Last Name can contain maximum of 200 characters"
+                               tip-aa-pattern-val="^([a-zA-Z0-9 ]*)$"
+                               tip-aa-pattern-msg="Lastname can contain only alphabets and numbers" >
+                    </div>
+                </div>
+                <div class="row tip-form-group" has-error-block>
+                    <div class="col-xs-2 form-control-label required">
+                        <label>E-Mail</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text"
+                               class="k-input form-control"
+                               name="email"
+                               ng-model="userEditableFields.email"
+                               tip-aa-validation="nonDeloitteUserEditValidation"
+                               tip-aa-required-msg="User Email is required."
+                               tip-aa-email-msg="Please enter a valid email address."
+                               tip-aa-pattern-msg="Please provide a valid, allowed domain."
+                               tip-aa-pattern-val="{{clientRulesPaterns[userDetails.client]}}">
+                        <span class="glyphish-info"
+                              data-test="user-email-tooltip"
+                              uib-tooltip="Allowed domains list: {{clientRules[userDetails.client].join(', ')}}"
+                              ng-show="clientRules[userDetails.client]"></span>
+                    </div>
+                </div>
+
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Work Phone</label>
+                    </div>
+                    <div ng-class="phones.workPhoneNumber && !phones.selectedWorkRegionCode ? 'col-xs-2 has-error' : 'col-xs-2'"
+                         has-error-block>
+                        <select kendo-drop-down-list
+                                k-options="workCountryCodesOptions"
+                                k-rebind="workCountryCodesOptions"
+                                k-ng-model="phones.selectedWorkRegionCode"
+                                ng-class="phones.workPhoneNumber && !phones.selectedWorkRegionCode ? 'k-invalid' : ''">
+                        </select>
+                        <div class="error-message" ng-if="phones.workPhoneNumber && !phones.selectedWorkRegionCode">
+                            Select
+                            country code
+                        </div>
+                    </div>
+                    <div class="col-xs-3" has-error-block>
+                        <input type="text"
+                               class="k-input form-control"
+                               ng-model="phones.workPhoneNumber"
+                               ng-keypress="keyPressPhone($event)"
+                               ng-change="setWorkPhoneNumber()"
+                               tip-aa-validation="nonDeloitteWorkPhoneValidation"
+                               tip-aa-pattern-val="^\d+$"
+                               tip-aa-pattern-msg="Enter a valid phone number in international format. Only digit characters are valid">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Cell Phone</label>
+                    </div>
+                    <div ng-class="phones.cellPhoneNumber && !phones.selectedCellRegionCode ? 'col-xs-2 has-error' : 'col-xs-2'"
+                         has-error-block>
+                        <select kendo-drop-down-list
+                                k-options="cellCountryCodesOptions"
+                                k-rebind="cellCountryCodesOptions"
+                                k-ng-model="phones.selectedCellRegionCode"
+                                ng-class="phones.cellPhoneNumber && !phones.selectedCellRegionCode ? 'k-invalid' : ''">
+                        </select>
+                        <div class="error-message" ng-if="phones.cellPhoneNumber && !phones.selectedCellRegionCode">
+                            Select country code
+                        </div>
+                    </div>
+                    <div class="col-xs-3" has-error-block>
+                        <input type="text"
+                               class="k-input form-control"
+                               ng-model="phones.cellPhoneNumber"
+                               ng-keypress="keyPressPhone($event)"
+                               ng-change="setCellPhoneNumber()"
+                               tip-aa-validation="nonDeloitteCellPhoneValidation"
+                               tip-aa-pattern-val="^\d+$"
+                               tip-aa-pattern-msg="Enter a valid phone number in international format. Only digit characters are valid">
+                    </div>
+                </div>
+
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>User Status</label>
+                    </div>
+                    <div class="col-xs-8 radio">
+                        <label class="col-lg-3">
+                            <input type="radio" name="userStatus" ng-click="userStatusChange(1)"
+                                   ng-checked="userEditableFields.userStatus === 1"
+                                   ng-disabled="configuration.userStatus.disabled" />
+                            <span></span>
+                            Enabled
+                        </label>
+                        <label class="col-lg-3">
+                            <input type="radio" name="userStatus" ng-click="userStatusChange(2)"
+                                   ng-checked="userEditableFields.userStatus === 2"
+                                   ng-disabled="configuration.userStatus.disabled" />
+                            <span></span>
+                            Disabled
+                        </label>
+                    </div>
+                </div>
+                <div ng-show="isCIAMProvider">
+                <div ng-if="!configuration.sendUserinvite.disabled">
+                    <div class="row tip-form-group">
+                        <div class="col-xs-2 form-control-label">
+                            <label>CIAM Invite</label>
+                        </div>
+                        <div class="col-xs-7">
+                            <div class="col-xs-auto">
+                                <button id="send-ciam-email-invite"
+                                        class="btn btn-action pull-left btn-in-row"
+                                        ng-click="sendCiamInvite()"
+                                        ng-disabled="isCiamUserInviteSent && isCIAMProvider"
+                                        style="margin-right: 10px!important;">
+                                    Send CIAM Invite
+                                </button>
+                            </div>
+                            <!-- <div class="col-xs-1"></div> -->
+                            <div class="col-xs-auto">
+                                <button id="resend-activation-link"
+                                        class="btn btn-action pull-left btn-in-row"
+                                        ng-click="resendActivationLink()"
+                                        ng-disabled="isCiamUserRegistered">
+                                    Resend Activation Link
+                                </button>
+                            </div>
+                            <div class="col-xs-auto">
+                                <span class="grey-text pull-left note-text" ng-show="userDetails.invitationEmailSent">
+                                    Last sent: {{userDetails.invitationEmailSent | date: 'MM/dd/yy hh:mm:ss a Z'}}
+                                    with {{userDetails.ciamUser.migrated ? '' : 'no'}} inline migration.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <!-- <div class="row tip-form-group">
+                        <div class="col-xs-2 form-control-label">
+                            <label>CIAM User Status</label>
+                        </div>
+                        <div class="col-xs-8 radio">
+                            <label class="col-lg-3">
+                                <input type="radio" name="ciamUserStatus" ng-click="ciamUserStatusChange(1)" ng-checked="ciamStatus === 'active'"/>
+                                <span></span>
+                                Active
+                            </label>
+                            <label class="col-lg-3">
+                                <input type="radio" name="ciamUserStatus" ng-click="ciamUserStatusChange(3)" ng-checked="ciamStatus === 'suspended'"/>
+                                <span></span>
+                                Suspended
+                            </label>
+                    
+                        </div>
+                    </div> -->
+
+                <div ng-if="!configuration.resetUserPassword.disabled">
+                    <div class="row tip-form-group">
+                        <div class="col-xs-2 form-control-label">
+                            <label>Reset Password</label>
+                        </div>
+                        <div class="col-xs-7">
+                            <button id="send-password-reset"
+                                    class="btn btn-action pull-left btn-in-row"
+                                    ng-disabled="userDetails.userStatus !== 1 ||(isCIAMProvider && !isCiamUserRegistered)"
+                                    ng-click="sendPasswordReset()">
+                                Reset User Password
+                            </button>
+                            <span class="grey-text pull-left note-text" ng-show="userDetails.passwordLastTimeReset">
+                                Last reset: {{userDetails.passwordLastTimeReset | date: 'MM/dd/yy hh:mm:ss a Z'}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div ng-if="isTipAdmin">
+                    <div class="row tip-form-group">
+                        <div class="col-xs-2 form-control-label">
+                            <label>MFA Enrollment</label>
+                        </div>
+                        <div class="col-xs-7" style="margin-right: 10px!important;">
+                            <div class="col-xs-auto">
+                                <button class="btn btn-action pull-left btn-in-row" ng-disabled=!isCiamUserRegistered
+                                        ng-click="sendMfaAppLink()"
+                                        style="margin-right: 10px!important;">
+                                    Send MFA App Link
+                                </button>
+                            </div>
+                            <div class="col-xs-auto">
+                                <button class="btn btn-action pull-left btn-in-row" ng-disabled=!isCiamUserRegistered
+                                        ng-click="revokeMfaApp()">
+                                    Revoke MFA App
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- <div class="row tip-form-group" ng-if="!countryCodeEdited">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Country Code:</label>
+                    </div>
+                    <div class="col-xs-3">
+                        <input type="text" class="form-control" name="userCountry" ng-disabled="true"
+                               ng-model="userEditableFields.countryCode"
+                               value="{{userEditableFields.countryCode}}">
+                    </div>
+                    <div class="col-xs-2">
+                        <button class="btn btn-action pull-right"
+                                style="width: 100%"
+                                ng-click="editCountryCode()">
+                            Edit Country
+                        </button>
+                    </div>
+                </div>
+                <div class="row tip-form-group" ng-if="countryCodeEdited">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Country Code:</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <select kendo-drop-down-list
+                                k-options="countryOptions"
+                                k-rebind="countryOptions"
+                                k-ng-model="userEditableFields.countryCode"
+                                class="form-control"
+                                name="userCountry">
+                        </select>
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Office:</label>
+                    </div>
+                    <div class="col-xs-5" has-error-block>
+                        <input type="text" class="form-control" name="userOffice"
+                               ng-model="userEditableFields.office"
+                               tip-aa-validation="nonDeloitteUserEditValidation"
+                               tip-aa-max-val="256"
+                               tip-aa-max-msg="Office must be between 1 and 256 characters.">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Department:</label>
+                    </div>
+                    <div class="col-xs-5" has-error-block>
+                        <input type="text" class="form-control" name="userDepartment"
+                               ng-model="userEditableFields.department"
+                               tip-aa-validation="nonDeloitteUserEditValidation"
+                               tip-aa-max-val="256"
+                               tip-aa-max-msg="Department must be between 1 and 256 characters.">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Title:</label>
+                    </div>
+                    <div class="col-xs-5" has-error-block>
+                        <input type="text" class="form-control" name="userTitle"
+                               ng-model="userEditableFields.title"
+                               tip-aa-validation="nonDeloitteUserEditValidation"
+                               tip-aa-max-val="256"
+                               tip-aa-max-msg="Title must be between 1 and 256 characters.">
+                    </div>
+                </div> -->
+
+                <div class="row tip-form-group form-buttons group-button">
+                    <button class="btn btn-secondary" ng-click="cancelCustomChanges()" ng-disabled="!hasChanges()">
+                        Cancel
+                    </button>
+                    <button class="btn btn-primary form-button" ng-click="updateItem()"
+                            ng-disabled="disabledActions || !hasChanges() || !validatePhoneNumbers() || !nonDeloitteUserEditValidation.validate()">
+                        Update
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </uib-tab>
+    <uib-tab index="1" heading="Modules and Groups" disable="hasChanges()">
+        <form>
+            <!--Modules sections-->
+            <div class="row">
+                <div class="col-xs-12">
+                    <label class="control-label">Modules</label>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <select kendo-multi-select="moduleSelect" k-options="modulesOptions"
+                        k-ng-model="selectedModules.list" k-on-change="modulesMultiSelectChange()"></select>
+            </div>
+
+            <tip-grid
+                ng-if="isUserLoaded"
+                id="groupsGrid"
+                presets="groupsPresets"
+                widget-id="0501c47b-b55e-47b2-b8b8-3e355f87096b"
+                grid-data-source="groupsDataSource"
+                options="groupsOptions">
+            </tip-grid>
+
+        </form>
+    </uib-tab>
+    <uib-tab ng-if="!hideRoles" index="2" heading="Roles assignment" disable="hasChanges()">
+        <form ng-if="isUserLoaded">
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>Choose a Module for Role assignment</label>
+                </div>
+            </div>
+            <div class="form-group-controls-container">
+                <div class="form-group">
+                    <select kendo-drop-down-list
+                            k-options="moduleSelectOptions"
+                            k-rebind="moduleSelectOptions"
+                            k-ng-model="modelForRoleSelectedId"
+                            k-data-source="moduleSelectDataSource"
+                            class="module-select">
+                    </select>
+                    <button class="btn btn-primary form-button" ng-click="assignRole()"
+                            ng-disabled="!modelForRoleSelectedId">
+                        Assign Role
+                    </button>
+                </div>
+            </div>
+
+            <tip-grid
+                id="rolesGrid"
+                presets="rolesPresets"
+                widget-id="8d5438f9-40bb-4bfd-b45a-08183d361ec7"
+                grid-data-source="rolesDataSource"
+                options="rolesOptions">
+            </tip-grid>
+        </form>
+    </uib-tab>
+    <uib-tab index="3" heading="Recent Audit History" disable="hasChanges()">
+        <form>
+            <!--History controls group-->
+            <div class="form-group-controls-container">
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Created On</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="createdOn" ng-disabled="true"
+                               value="{{userDetails.createdOn}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Created By</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="createBy" ng-disabled="true"
+                               value="{{userDetails.createdByName}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Last Modified On</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="modifiedOn" ng-disabled="true"
+                               value="{{userDetails.lastModifiedOn}}">
+                    </div>
+                </div>
+                <div class="row tip-form-group">
+                    <div class="col-xs-2 form-control-label">
+                        <label>Last Modified By</label>
+                    </div>
+                    <div class="col-xs-5">
+                        <input type="text" class="form-control" name="modifiedBy" ng-disabled="true"
+                               value="{{userDetails.lastModifiedByName}}">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </uib-tab>
+</uib-tabset>
+
+<div class="form-buttons group-button pull-right">
+    <button class="btn btn-secondary" ng-click="goBack()" ng-disabled="disabledActions">
+        Close
+    </button>
+</div>

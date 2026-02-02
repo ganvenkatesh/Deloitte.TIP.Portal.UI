@@ -1,0 +1,107 @@
+<div class="search-container">
+
+    <h1 ng-hide="configuration.title.disabled">Lookup</h1>
+
+    <form class="form-horizontal" name="searchForm" ng-submit="search()">
+        <div class="row tip-form-group">
+            <div class="col-xs-2 form-control-label">
+                <label>Search for</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-drop-down-list class="form-control"
+                        k-data-text-field="'label'"
+                        k-data-value-field="'value'"
+                        k-ng-model="selectedEntityType"
+                        k-value-primitive="true"
+                        k-on-change="onEntityTypeChange()"
+                        k-data-source="configuration.entityOptions"
+                        ng-disabled="configuration.entityOptions.length === 1">
+                </select>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-2 form-control-label">
+                <label>by</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-drop-down-list class="form-control"
+                        k-data-text-field="'label'"
+                        k-data-value-field="'value'"
+                        k-ng-model="selectedSearchType"
+                        k-value-primitive="true"
+                        k-on-change="onSearchTypeChange()"
+                        k-data-source="configuration.searchOptions[selectedEntityType]"
+                        ng-disabled="configuration.searchOptions[selectedEntityType].length === 1">
+                </select>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-2 form-control-label">
+                <label>in</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-drop-down-list class="form-control"
+                        k-data-text-field="'type'"
+                        k-data-value-field="'id'"
+                        k-ng-model="searchTypesSelected"
+                        k-value-primitive="true"
+                        k-on-change="onSearchEntityTypeChange()"
+                        k-data-source="configuration.searchTypesDataSource[selectedEntityType]"
+                        ng-disabled="configuration.searchTypesDataSource[selectedEntityType].length === 1">
+                </select>
+            </div>
+        </div>
+
+        <div class="row tip-form-group has-feedback">
+            <div class="col-xs-2 form-control-label">
+                <label>Keyword(s)
+                    <i class="glyphish-info blue-grey"
+                       tooltip-placement="right"
+                       uib-tooltip="Not more then 300 records are displayed for your search criteria.
+                                       If you cannot locate client you are searching for in the list, try to
+                                       narrow down your search.">
+                    </i>
+                </label>
+            </div>
+            <div class="col-xs-5">
+                <div class="input-group" style="width: 100%">
+                    <input type="text"
+                           class="form-control hasclear ng-pristine ng-invalid ng-invalid-required ng-valid-minlength ng-valid-maxlength ng-touched placeholder-grey"
+                           placeholder="{{placeholder}}"
+                           name="searchText"
+                           ng-model="searchText"
+                           ng-required="true"
+                           ng-minlength="selectedFieldConfig.minLength"
+                           ng-maxlength="selectedFieldConfig.maxLength"
+                           tabindex="0"
+                           required="required"
+                           aria-required="true"
+                           style="padding-left: 14px;"
+                           aria-invalid="true">
+                    <i ng-if="selectedFieldConfig.tooltipMessage"
+                       class="glyphish-info blue-grey tip-lookup-info-note icon-xs"
+                       tooltip-placement="right"
+                       uib-tooltip="{{selectedFieldConfig.tooltipMessage}}">
+                    </i>
+
+                    <span class="input-group-btn" style="width:30px;">
+                            <button type="submit"
+                                    class="searchBtn btn btn-default"
+                                    ng-disabled="!searchForm.$valid">
+                                <i class="glyphish glyphish-search" style="font-weight:900;"></i>
+                            </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</div>
+<script type="text/ng-template" id="entity-info">
+    <div class="triangle"></div>
+    <div class="ns-popover-tooltip">
+        <div class="popover-content">
+            {{selectedFieldConfig.tooltipMessage}}
+        </div>
+    </div>
+</script>

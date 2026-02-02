@@ -1,0 +1,59 @@
+@include keyframes(spin) {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+header#navbar {
+
+    portal-navigation-user-menu {
+
+        .i-user-info {
+            padding-right: 20px;
+            margin-right: -20px;
+        }
+
+    }
+
+}
+.popover-content li {
+    cursor:pointer
+}
+.navigation-logout-popover {
+
+    .ns-popover-tooltip {
+
+        ul {
+
+            li {
+                white-space: nowrap;
+                overflow: hidden;
+
+                &.pointer {
+                    cursor: pointer;
+                }
+
+                .text {
+                    padding: 0;
+
+                    &.bold {
+                        font-weight: bold;
+                    }
+
+                }
+            }
+
+        }
+
+        .content-is-loading {
+
+            i {
+                margin: 0 7px;
+                @include animation(spin 1s infinite linear);
+                display: block;
+            }
+
+        }
+
+    }
+
+}

@@ -1,0 +1,174 @@
+$primary-dark: #333;
+$primary-light: #999;
+$secondary-dark: #666;
+$secondary-light: #ccc;
+
+$background-gray: #F2F5F9;
+$border-gray: #CAD0D8;
+$text-dark: #222222;
+$light-blue: #EFF2F9;
+$electric-blue: #00a1de;
+$blue: #335291;
+$red: red;
+
+$green: #3C8A2E;
+$light-green: #F1F7F0;
+
+$orange: #ED8B00;
+$light-orange: #FFF4E7;
+
+$popover-warning-border: #FFCD00;
+$popover-warning-text: #d27913;
+$popover-warning-background: #fff4e7;
+
+$popover-error-border: #CF102D;
+$popover-error-text: $popover-error-border;
+$popover-error-background: #FFF4F6;
+
+
+$btn-hover-green: #86BC25;
+
+
+$border-radius: 0px;
+
+
+
+//Variables from tipui ================================================
+/* *************Tipuikit Original Color variables************* */
+//$white: #FFF;
+//$off-white: #fcfdfe;
+//$light-grey: #f2f4f8;
+//$medium-grey: #f2f5f2;
+//$dark-grey: #cad0d8;
+//$border-grey: $dark-grey;
+$leftnav-border: #4D5F7B;
+$medium-light-grey: #eaedf5;
+$light-blue-tipuikit: #f2fbff; //The variable $light-blue name is being used by tipui so I have added -tipuikit to this variable to avoid the color value override (this is due to the merger between tipuikit color varibales & tipui variables.)
+$light-green: #f1f7f0;
+$light-orange-tipuikit: #fff4e7; //The variable $light-orange name is being used by tipui so I have added -tipuikit to this variable to avoid the color value override (this is due to the merger between tipuikit color varibales & tipui variables.)
+$dark-blue: #002776;
+//$blue-grey: #012169;
+$sky-high-blue: #2ab7ed;
+$sky-blue: #00a1de;
+$light-grey-blue: #adb5cc;
+$grey-blue: #7f93ba;
+$dark-grey-blue: #364760;
+$grey-green: #77ad6d;
+$dark-green: #3c8a2e;
+//$orange: #ff9415; //The variable $orange name is being used by tipui so I have added -tipuikit to this variable to avoid the color value override (this is due to the merger between tipuikit color varibales & tipui variables.)
+$pink: #ff3366;
+$textblue: #3c508b;
+$focus-blue: #24a1db;
+$secondary-nav-bg-color: $dark-grey-blue;
+$light-font-color: #c7cede;
+/* *************Tipuikit Rebranding Color variables************* */
+$deloitte-Green: #86BC25;
+$green1: #E3E48D;
+$green2: #C4D600;
+$green4: #43B02A;
+$green5: #009A44;
+$green6: #046A38;
+$green7: #2C5234;
+$teal1: #DDEFE8;
+$teal2: #9DD4CF;
+$teal3: #6FC2B4;
+$teal4: #00ABAB;
+$teal5: #0097A9;
+$teal6: #007680;
+$teal7: #004F59;
+$blue1: #A0DCFF;
+$blue2: #62B5E5;
+$blue3: #00A3E0;
+$blue4: #0076A8;
+$blue5: #005587;
+$blue6: #012169;
+$blue7: #041E42;
+$cool-gray2: #D0D0CE;
+$cool-gray4: #BBBCBC;
+$cool-gray6: #A7A8AA;
+$cool-gray7: #97999B;
+$cool-gray9: #75787B;
+$cool-gray10: #63666A;
+$cool-gray11: #53565A;
+$light-grey: $cool-gray4;
+$blue-grey: $blue6;
+$medium-grey: #f2f2f2;
+
+$green-high-background: $green2;
+$white: #FFF;
+
+
+$black: #000;
+
+
+$nav-grey: $cool-gray7;
+$nav-blue: $blue4;
+$red: #DA291C;
+$orange: #ED8B00;
+$yellow: #FFCD00;
+$button-blue: $blue3;
+$button-blue-hover: #4cbee9;
+$button-blue-pressed: #0081b2;
+$button-grey: $cool-gray10;
+$button-grey-pressed: $cool-gray11;
+$border-light-grey: $cool-gray2;
+$nav-content: #FAFAFA;
+$pop-over-grey: $cool-gray11;
+$icon-color-inactive: #97999B;
+$icon-color-quicklink: #012169;
+$blue-33: $icon-color-quicklink;
+//temp
+
+//temp
+
+/* Button Colors */
+$orange-button-stroke: $orange;
+$orange-button-fill: $light-orange-tipuikit;
+$orange-button-hover: #ffe4c4;
+$green-button-stroke: $dark-green;
+$green-button-fill: $light-green;
+$green-button-hover: #ddeada;
+$skyblue-button-stroke: #22a3dc;
+$skyblue-button-fill: #e5f5fc;
+$skyblue-button-hover: #bfe7f7;
+$greyblue-button-stroke: $blue-grey;
+$greyblue-button-fill: $light-grey;
+$greyblue-button-hover: #dfe4ee;
+$white-button-stroke: $grey-blue;
+$white-button-fill: $white;
+$white-button-hover: $light-grey;
+/* *************Tipuikit Original Color variables************* */
+
+/* *************Tipuikit Original Tooltip variables************* */
+$tooltip-z-index: 100;
+$tooltip-bg-color: $white;
+$tooltip-border-color: $cool-gray11;
+$tooltip-triangle-size: 11px;
+$tooltip-triangle-color: $tooltip-bg-color;
+$tooltip-triangle-border-color: $tooltip-border-color;
+/* *************Tipuikit Original Tooltip variables************* */
+
+/* *************tipui merged color _variables.scss************* */
+$primary-dark: #333;
+$primary-light: #999;
+$secondary-dark: #666;
+$secondary-light: #ccc;
+$background-gray: #F2F5F9;
+$border-gray: #CAD0D8;
+$text-dark: #222222;
+$light-blue: #EFF2F9;
+$blue: #335291;
+$green: #3C8A2E;
+$light-orange: #FFF4E7;
+
+
+$nav-tabs_li_a: transparent;
+
+$popover-z-index: 3990;
+$context-bar-popover-z-index: 1030;
+$tooltip-z-index: 4000;
+$uib-tooltip-z-index: 999;
+$toaster-messages-z-index: 4040;
+$top-menu-z-index: 1000;
+$loading-z-index: 1031;
+/* *************tipui merged color _variables.scss************* */

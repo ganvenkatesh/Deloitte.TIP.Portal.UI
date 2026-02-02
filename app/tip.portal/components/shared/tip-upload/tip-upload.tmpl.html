@@ -1,0 +1,30 @@
+<div id="tip-dropbox" class="tip-dropbox" ng-class="$ctrl.dropClass">
+    <div class="align-center" style="margin-top: 10px">{{$ctrl.dropText}}</div>
+    <div class="k-button k-upload-button vertical-align" style="line-height: 10px; margin-top: 22px; position: static;">
+        <input type="file" ng-model-instant id="tip-browse" multiple onchange="angular.element(this).scope().setFiles(this)" value="Browse" style="display: block!important; width: 116px!important; height: 34px!important; opacity: 0!important;overflow: hidden!important;"/>
+        <span style="margin-bottom: 10px" >Select Files</span>
+    </div>
+</div>
+<p aria-hidden="false" class="" style="color:#adb5cc; font-size: 12px;"><b> Total size of file(s): maximum {{$ctrl.size}} MB.</b><br> <b>Supported file types are:</b>  {{$ctrl.types.join(", ")}}</p>
+<div class="files-list">
+<ul style="margin-top: 10px;" class="k-upload-files k-reset" ng-show="$ctrl.asyncKeys.length">
+    <li class="k-file" ng-repeat="key in $ctrl.asyncKeys">
+        <div class="name">
+            <span>{{$ctrl.asyncObjects[key].file.name}}</span>
+            <span class="remove" ng-click="$ctrl.removeFile(key)"></span>
+        </div>
+
+        <div class="progress-bit">
+            <div class='wrap'>
+                    <uib-progressbar class='k-progress' id="tip-progress" value="$ctrl.asyncObjects[key].progress.loaded" max="$ctrl.asyncObjects[key].progress.max"></uib-progressbar>
+                <div class="progress-state">
+                    <span class="upload-percentage">{{$ctrl.asyncObjects[key].progress.loaded/$ctrl.asyncObjects[key].progress.max*100 | number:0}}%</span>
+                    <span class="upload-state" ng-if="$ctrl.asyncObjects[key].uploaded">Successfully uploaded</span>
+                </div>
+            </div>
+        </div>
+    </li>
+</ul>
+
+</div>
+<input type="button" ng-click="$ctrl.uploadFile()" class="btn btn-info" style="margin-top: 5px;" value="Upload" ng-show="$ctrl.asyncKeys.length > 0" />

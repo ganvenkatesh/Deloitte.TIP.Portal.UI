@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta http-equiv="X-UA-Compatible" content="IE=11" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Tax Portal</title>
+
+    <base href="/" />
+
+
+    <link rel="stylesheet" href="app/tip.portal/normalize.css">
+    <link rel="stylesheet" href="app/tip.portal/main.css">
+    <link rel="stylesheet" href="app/tip.portal/bootstrap.css" />
+
+    <link rel="stylesheet" href="app/tip.portal/kendo.common.min.css" />
+    <link rel="stylesheet" href="app/tip.portal/kendo.metro.min.css" />
+
+    <link rel="stylesheet" href="app/tip.portal/tipui.css" />
+
+    <link rel="stylesheet" href="app/tip.portal/loader.min.css" />
+
+    <!-- build:css(Deloitte.Portal.Frontend) assets/styles/app.min.css -->
+    <link href="assets/styles/tip.portal.css" rel="stylesheet" />
+    <!-- endbuild -->
+</head>
+<body class="filter-bar-hidden left-side-nav-visible ng-scope sidebar-left-open" ng-app="tip.portal">
+    <div class="wrapper">
+        <div ui-view="top"></div>
+        <div ui-view="left"></div>
+        <div ui-view></div>
+    </div>
+    <div class="footer-position" ui-view="footer"></div>
+
+
+
+    <tip-toaster-msg></tip-toaster-msg>
+
+    <script src="tip.portal/tip.env.js"></script>
+    <script src="../bower_components/jquery/dist/jquery.js"></script>
+    <script src="../bower_components/angular/angular.js"></script>
+    <script src="../bower_components/angular-sanitize/angular-sanitize.js"></script>
+    <script src="../bower_components/angular-animate/angular-animate.js"></script>
+    <script src="../bower_components/angular-ui-router/release/angular-ui-router.js"></script>
+    <script src="../bower_components/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="../bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
+    <script src="../bower_components/angular-tiny-eventemitter/dist/angular-tiny-eventemitter.js"></script>
+    <script src="../bower_components/nsPopover/src/nsPopover.js"></script>
+    <script src="../bower_components/lodash/lodash.js"></script>
+    <script src="../bower_components/oclazyload/dist/ocLazyLoad.js"></script>
+    <script src="../bower_components/angular-mocks/angular-mocks.js"></script>
+    <script src="app/tip.portal/ng-currency.js"></script>
+    <script src="app/tip.portal/kendo.all.min.js"></script>
+
+    <script src="app/tip.portal/tipui.dev.js"></script>
+
+
+    <script src="app/tip.portal/angular-oidc-token-manager.min.js"></script>
+
+    <!-- TiP Portal Config-->
+    <!-- build:js(Deloitte.Portal.Frontend) js/tipportal.dev.js -->
+    <script src="app/tip.portal/tip.portal.js"></script>
+    <script src="app/tip.portal/services/tip.portal.config.srv.js"></script>
+    <script src="app/tip.portal/tip.portal.modules.js"></script>
+    <script src="app/tip.portal/services/tip.portal.config.manager.srv.js"></script>
+    <script src="app/tip.portal/services/tip.portal.interceptor.js"></script>
+    <script src="app/tip.portal/services/tip.portal.user.srv.js"></script>
+    <script src="app/tip.portal/services/tip.portal.security.js"></script>
+    <script src="app/tip.portal/directives/hasPermissions.drv.js"></script>
+    <script src="app/tip.portal/tip.portal.routing.js"></script>
+    <!-- TiP Portal Controllers-->
+    <script src="app/tip.portal/controllers/tip.portal.controller.js"></script>
+    <script src="app/tip.portal/controllers/tip.portal.error.controller.js"></script>
+    <script src="app/tip.portal/controllers/tip.portal.layout.controller.js"></script>
+    <script src="app/tip.portal/controllers/tip.portal.header.controller.js"></script>
+    <script src="app/tip.portal/controllers/tip.portal.left.controller.js"></script>
+    <script src="app/tip.portal/controllers/tip.portal.home.controller.js"></script>
+    <!-- TiP Portal Directives-->
+    <script src="app/tip.portal/directives/modalstate.js"></script>
+
+    <!-- TiP Components -->
+    <script src="app/tip.portal/components/index.js"></script>
+
+    <!-- Shared Components -->
+    <script src="app/tip.portal/components/shared/index.js"></script>
+
+    <!-- Shared tip-upload -->
+    <script src="app/tip.portal/components/shared/tip-upload/index.js"></script>
+    <script src="app/tip.portal/components/shared/tip-upload/tip-upload.component.js"></script>
+
+    <!--tip.aa components-->
+    <!--common-->
+    <!--api-->
+    <script src="app/tip.portal/components/tip.aa.components/common/api/api.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/api.http.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/api.paginal.http.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/apis/group.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/apis/module.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/apis/role.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/apis/user.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/apis/service-user.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/api/apis/client-rules.srv.js"></script>
+    <!--infrastructure-->
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/end-point.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/event-emitter.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/handler.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/validation.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/current-session.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/helper.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/infrastructure/country-codes.srv.js"></script>
+    <!--services-->
+    <script src="app/tip.portal/components/tip.aa.components/common/services/service-module.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/services/dirty-checking.srv.js"></script>
+
+    <!--directives-->
+    <script src="app/tip.portal/components/tip.aa.components/common/directives/directives.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/directives/repeat-finished.drv.js"></script>
+
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/common-components.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/manage-roles/manage-roles.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/assign-users/assign-users.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/assign-users/assign-users-popup/assign-users-popup.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/client-search/client-search.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/client-search/client-search.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/client-search/client-search-form/client-search-form.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/common-components/module-select/module-select.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/popup/popup.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/common/popup/change-provider-popup/change-provider-popup.ctrl.js"></script>
+
+    <!--group-->
+    <script src="app/tip.portal/components/tip.aa.components/group/group.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/rm-roles.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/create/create.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/create/assign-client-popup/assign-client-popup.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/create/assign-client-popup/assign-client-popup-conf.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/manage/manage.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/group.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/group/group/assign-parent-groups-popup/assign-parent-groups-popup.ctrl.js"></script>
+
+    <!-- restrictions-manage -->
+    <script src="app/tip.portal/components/tip.aa.components/restrictions-manage/restrictions-manage.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/restrictions-manage/services/restrictions-m-helper.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/restrictions-manage/restrictions-manage/restrictions-manage.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/restrictions-manage/services/restrictions-manage.srv.js"></script>
+
+    <!-- provisioning -->
+    <script src="app/tip.portal/components/tip.aa.components/provisioning/provisioning.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/provisioning/provisioning/provisioning.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/provisioning/provisioning/directives/provisioning-search/provisioning-search.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/provisioning/provisioning/modals/confirmation/confirmation.ctrl.js"></script>
+
+
+    <!--role-->
+    <script src="app/tip.portal/components/tip.aa.components/role/role.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/role/role/manage/manage.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/role/role/rm-groups.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/role/role/rm-users.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/role/role/role.drv.js"></script>
+    <!--user-manage-->
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/user-manage.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/rm-roles.srv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/assign-groups-popup/assign-groups.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/base-user-init.factory.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/deloitte-user/deloitte-user-details.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/deloitte-user/deloitte-user.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/non-deloitte-user/modal/ciam-invite.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/non-deloitte-user/non-deloitte-user-details.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/non-deloitte-user/non-deloitte-user.ctrl.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/non-deloitte-user-create/non-deloitte-user-create.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-manage/non-deloitte-user-create/non-deloitte-user-create.ctrl.js"></script>
+
+    <!--user-search-->
+    <script src="app/tip.portal/components/tip.aa.components/user-search/user-search.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-search/search/search.drv.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-search/search-form/search-form.drv.js"></script>
+
+    <!--user-reporting-->
+    <script src="app/tip.portal/components/tip.aa.components/user-reporting/user-reporting.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-reporting/user-reporting.drv.js"></script>
+
+    <!--user-role-report-->
+    <script src="app/tip.portal/components/tip.aa.components/user-role-report/user-role-report.js"></script>
+    <script src="app/tip.portal/components/tip.aa.components/user-role-report/user-role-report.drv.js"></script>
+
+    <script src="app/tip.portal/components/tip.aa.components/tip-aa-components.js"></script>
+
+    <!-- Contact-Us component -->
+    <script src="app/tip.portal/components/contact-us/index.js"></script>
+    <script src="app/tip.portal/components/contact-us/contact-us.component.js"></script>
+    <!-------------------------->
+    <!-- Portal navigation component -->
+
+    <script src="app/tip.portal/components/navigation/navigation.js"></script>
+    <script src="app/tip.portal/components/navigation/navigation.srv.js"></script>
+
+    <script src="app/tip.portal/components/navigation/footer/index.js"></script>
+    <script src="app/tip.portal/components/navigation/footer/footer.srv.js"></script>
+    <script src="app/tip.portal/components/navigation/footer/footer.drv.js"></script>
+
+    <script src="app/tip.portal/components/navigation/left-menu/index.js"></script>
+    <script src="app/tip.portal/components/navigation/left-menu/left.menu.drv.js"></script>
+
+    <script src="app/tip.portal/components/navigation/top-menu/index.js"></script>
+    <script src="app/tip.portal/components/navigation/top-menu/top.drv.js"></script>
+    <script src="app/tip.portal/components/navigation/top-menu/top.filter.panel.drv.js"></script>
+    <script src="app/tip.portal/components/navigation/top-menu/top.filter.srv.js"></script>
+    <script src="app/tip.portal/components/navigation/top-menu/top.section.drv.js"></script>
+    <script src="app/tip.portal/components/navigation/top-menu/module-selector/module-selector.component.js"></script>
+
+    <script src="app/tip.portal/components/navigation/context-bar/index.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/context-bar.component.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/context-bar.provider.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/selector.component/selector.component.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/selector.component/combo-box-selector.component.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/selector.component/multi-select-selector.component.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/context-bar-presets.component/context-bar-presets.component.js"></script>
+    <script src="app/tip.portal/components/navigation/context-bar/context-bar-presets.component/context-bar-presets.service.js"></script>
+
+    <!-- Common error handling component -->
+    <script src="app/tip.portal/components/common-error-handling/index.js"></script>
+    <script src="app/tip.portal/components/common-error-handling/tip-common-error-handling.interceptor.js"></script>
+    <script src="app/tip.portal/components/common-error-handling/tip-common-error-handling.controller.js"></script>
+    <script src="app/tip.portal/components/common-error-handling/tip-common-error-handling.srv.js"></script>
+
+    <!-- tipContext component -->
+    <script src="app/tip.portal/components/tip-context/index.js"></script>
+    <script src="app/tip.portal/components/tip-context/tip-context-manager.service.js"></script>
+    <script src="app/tip.portal/tip.portal.info.js"></script>
+
+    <!-- endbuild -->
+
+    <script src="app/tip.portal/tip.portal.config.js"></script>
+
+</body>
+</html>

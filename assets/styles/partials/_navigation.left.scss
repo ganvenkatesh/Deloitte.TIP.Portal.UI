@@ -1,0 +1,340 @@
+
+
+.left-sidebar {
+    width: 230px;
+    height: 100%;
+    max-width: 230px;
+    background-color: $dark-grey;
+    position: fixed;
+    left: -185px;
+    bottom: 0;
+    top: ($header-height + $secondary-nav-height);
+    border-right: none;
+
+    .filter-bar-visible-1 & {
+        top: ($header-height + $secondary-nav-height + $third-nav-height-1 - 2);
+        ul.left-sidebar-content {
+            top: ($header-height + $secondary-nav-height + $third-nav-height-1 + 40px);
+        }
+    }
+    .filter-bar-visible-2 & {
+        top: ($header-height + $secondary-nav-height + $third-nav-height-2 - 2);
+        ul.left-sidebar-content {
+            top: ($header-height + $secondary-nav-height + $third-nav-height-2 + 40px);
+        }
+    }
+
+    .filter-bar-hidden & {
+        top: ($header-height + $secondary-nav-height);
+    }
+
+    .sidebar-left-closed & {
+        left: -185px;
+    }
+
+    .sidebar-left-open & {
+        left: 0;
+    }
+
+    .sidebar-left-hidden & {
+        display: none;
+    }
+
+    .left-sidebar-title {
+        height: 55px;
+        cursor: pointer;
+        background: $off-white;
+        //This was brought over from tipui.scss line 648
+        //it used to be padding: 20px 20px 20px 30px & was updated as per line 648;
+        padding: 7px 15px;
+        font-size: 14px;
+        color: $font-color;
+        font-weight: 700;
+
+        i {
+            float: right;
+            width: 9px;
+            height: 16px;
+            text-align: center;
+            color: #99a7bc;
+            font-size: 12px;
+
+            .sidebar-left-open & {
+                &:after {
+                    font-family: "Glyphish";
+                    font-style: normal;
+                    content: '\e7d0';
+                }
+            }
+
+            .sidebar-left-closed & {
+                &:after {
+                    font-family: "Glyphish";
+                    font-style: normal;
+                    content: '\e7d1';
+                }
+            }
+        }
+        //This was brought over from tipui.scss file line 706
+        .vertical-align{
+            display: table-cell;
+        }
+    }
+
+    ul.left-sidebar-content {
+        font-family: "Open Sans";
+        clear: both;
+        position: fixed;
+        padding: 0;
+        font-size: 14px;
+        bottom: 0;
+        overflow-y: auto;
+        width: 230px;
+        border-right: none;
+        margin-bottom: 0 !important;
+        top: ($header-height + $secondary-nav-height + 40px);
+
+        .sidebar-left-closed & {
+            left: -185px;
+            display:none;
+        }
+
+        .sidebar-left-open & {
+            left: 0;
+        }
+
+        .filter-bar-open & {
+            top: ($header-height + $secondary-nav-height + $third-nav-height + 40px);
+        }
+
+        .filter-bar-closed & {
+            top: ($header-height + $secondary-nav-height + 40px);
+        }
+
+        & > li {
+            font-weight: 700;
+            position: relative;
+            list-style: none;
+            //This was not a bug reported in tfs but I noticed it so I went ahead and changed. The uikit/main.css had color #34538f while this file had #333.
+            color: $white;
+            //This was updated to padding-left 0 !important as it is in tipui.scss line 613
+            padding-left: 0 !important;
+            line-height: 41px;
+            vertical-align: bottom;
+
+            &.selected {
+                background: $white;
+                color: $green-background;
+                border-left: 5px solid $green-background;
+                padding-left: 28px;
+
+                a {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            //commented out to fix tfs bug 55560
+            /*&:hover {
+                background: $medium-light-grey;
+            }*/
+
+            a {
+                width: 100%;
+                height: 100%;
+                color: $white;
+
+                &:focus,
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+
+            & > ul {
+                padding: 0;
+
+                & > li {
+                    //This was brought over from tipui.scss line 617
+                    margin-left: 0 !important; //used to be -33
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    padding-left: 35px; //used to be 60
+                    font-weight: 400;
+                    //color: #424242;
+                    list-style: none;
+                    cursor: pointer;
+                    line-height: 30px;
+
+
+                    &:hover {
+                        background: $green-background !important;
+                        a {
+                            color: $white !important;
+                        }
+                    }
+
+                    &.selected {
+                        background: $white;
+                        color: $green-background;
+                        border-left: 5px solid $green-background;
+                        padding-left: 55px;
+                        //This was brought over from tipui.scss line 644
+                        padding-left: 30px;
+
+                        a {
+                            color: $green-background;
+                            height: 100%;
+
+                        }
+                    }
+                    //everything under onelevel class is new and was brought over from tipui.scss beginning in line 625
+                    &.onelevel{
+                        line-height: 41px;
+                        padding-left: 25px;
+                        a{
+                            width: 100%;
+                            height: 100%;
+                            font-size: 14px;
+                            font-weight: 700;
+                            color: $white;
+                            &:focus{
+                                color: $white !important;
+                            }
+                            &:hover{
+                                color: $white !important;
+                                background: $green-background !important;
+                            }
+                        }
+                        &.selected{
+                            padding-left: 20px;
+                            color: $green-background;
+
+                            a {
+                                color: $green-background;
+                            }
+                            &:hover{
+                                color: $white !important;
+                                background: $green-background !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        //This was brought over from tipui.scss line 764
+        li{
+            a{
+                width: 100%;
+                height: 100%;
+                display: block;
+                white-space: nowrap;
+                width: 160px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            //this was brought over from tipui.scss file line 772
+            a[disabled='disabled'] {
+                opacity: 0.3;
+                filter: alpha(opacity=30);
+                cursor: not-allowed;
+            }
+        }
+    }
+    //This was brought in from tipui.scss file line 654
+    .tip-left-menu-title {
+        display: block;
+        display: -webkit-box;
+        max-width: 180px;
+        max-height: 40px;
+        margin: 0 25px;
+        line-height: 1.4;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 700;
+    }
+
+    a.nav-toggle {
+        width: 55px;
+    }
+}
+
+//This was brought over from tipui.scss 669 but does not seem to be in use
+.left-sidebar-title-wrap {
+    display: table;
+    float: left;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+//This was brought over from tipui.scss 678 but does not seem to be in use
+.left-sidebar-icon-wrap {
+    height: 45px;
+    vertical-align: middle;
+    padding-top: 15px;
+    width: 9px;
+    float: right;
+    position: relative;
+}
+
+.sidebar-left-hidden {
+    display: none;
+}
+
+.sidebar-left-visible {
+    display: block;
+}
+
+//This was brought over from tipui.scss 694 but does not seem to be in use
+.tip-left-menu-title-top {
+    overflow: hidden;
+    width: 100%;
+    > p, > i {
+        display: block;
+        top: 57% !important;
+    }
+}
+
+//This was brought over from tipui.scss 715 but does not seem to be in use
+.left-menu-tooltip {
+    max-width: 200px !important;
+}
+
+//This was brought over from tipui.scss 719 but does not seem to be in use
+.left-menu-env {
+    bottom: 0;
+    position: fixed;
+    left: 90px;
+    padding: 5px 0;
+}
+
+
+.filter-bar-visible-1 {
+    padding-top: ($header-height + $secondary-nav-height + $third-nav-height-1 + 30px - 22px);
+}
+.filter-bar-visible-2 {
+    padding-top: ($header-height + $secondary-nav-height + $third-nav-height-2 + 30px - 22px);
+}
+
+.filter-bar-hidden {
+    padding-top: ($header-height + $secondary-nav-height + 30px - 22px);
+}
+
+.left-side-nav-visible{
+    &.sidebar-left-closed{
+        padding-left: 70px;
+        padding-right: 30px;
+    }
+    &.sidebar-left-open{
+        padding-left: 255px;
+        padding-right: 30px;
+    }
+}
+
+.left-side-nav-hidden{
+    padding-left: 20px;
+    padding-right: 20px;
+}

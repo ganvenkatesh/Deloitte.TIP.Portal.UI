@@ -1,0 +1,31 @@
+.left-sidebar .left-sidebar-title-placeholder {
+    display: inline-block;
+    max-width: 178px;
+    @include tip-ellipsis;
+}
+.left-menu-title {
+    display:block;
+    display:-webkit-box;
+    max-width:180px;
+    max-height:40px;
+    margin:0;
+    padding-left: 10px;
+    line-height:1.4;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font-weight:700
+}
+
+.left-menu-icon {
+    padding-left: 25px;
+    margin-top: 3px;
+    font-size: 12px
+}
+.left-menu-L3-container {
+    padding-left: 15px
+}
+.left-menu-L3-link {
+    max-width: 175px
+}

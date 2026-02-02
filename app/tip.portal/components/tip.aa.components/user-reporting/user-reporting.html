@@ -1,0 +1,29 @@
+<div class="row tip-form-group" ng-if="!isModuleContext">
+    <div class="col-xs-2 form-control-label">
+        <label>Modules</label>
+    </div>
+    <div class="col-xs-5">
+        <select kendo-multi-select 
+                k-options="moduleOptions" 
+                k-rebind="moduleOptions" 
+                k-ng-model="moduleSelected.ids"></select>
+    </div>
+    <div class="col-xs-3">
+		<span class="input-group-btn" style="width:30px;">
+			<button ng-click="buildReport()"
+					class="btn btn-primary">
+				Build Report
+			</button>
+		</span>
+    </div>
+</div>
+
+<hr ng-if="searchActivated && !isModuleContext"/>
+
+<div ng-show="searchActivated || isModuleContext">
+    <tip-grid   widget-id="userReportingId"
+                grid-data-source="userReportingDataSource"
+                options="userReportingOptions">
+    </tip-grid>    
+</div>
+

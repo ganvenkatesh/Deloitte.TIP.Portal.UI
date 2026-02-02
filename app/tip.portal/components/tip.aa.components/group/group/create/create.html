@@ -1,0 +1,220 @@
+<div kendo-window="assignClientWindow" k-options="assignClientOptions"></div>
+<div kendo-window="assignUsersWindow" k-options="assignUsersOptions"></div>
+<div kendo-window="assignParentGroupsWindow" k-options="assignParentGroupsOptions"></div>
+<h1>Create Group</h1>
+
+<div class="tip-wizard">
+    <ul class="tip-nav tip-nav-pills tip-nav-justified tip-thumbnail">
+        <li ng-class="stepNo === 1 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">Group Details</h3>
+            <p class="list-group-item-text">Specify name and client for the group</p>
+        </a></li>
+        <li ng-class="stepNo === 2 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">Assign Users</h3>
+            <p class="list-group-item-text">Select members of the group. Optional step</p>
+        </a></li>
+        <li ng-class="stepNo === 3 ? 'active' : 'disabled'" ng-if="!isNDUandNotTA"><a href="#">
+            <h3 class="list-group-item-heading">Assign Parent Groups</h3>
+            <p class="list-group-item-text">Select parent groups to inherit their permissions. Optional step</p>
+        </a></li>
+        <li ng-class="stepNo === 4 ? 'active' : 'disabled'" ng-if="!isNDUandNotTA"><a href="#">
+            <h3 class="list-group-item-heading">Assign Roles</h3>
+            <p class="list-group-item-text">Assign roles to the group. Optional step</p>
+        </a></li>
+    </ul>
+</div>
+
+<div ng-show="stepNo === 1">
+    <div class="form-group-controls-container">
+        <div class="row tip-form-group" has-error-block>
+            <div class="col-xs-3 form-control-label">
+                <label class="control-label required">Group Name</label>
+            </div>
+            <div class="col-xs-5">
+                <input type="text" class="form-control" name="name" ng-model="group.name" 
+                tip-aa-validation="groupCreateValidation" tip-aa-required-msg="Group Name is required."
+                tip-aa-max-val="200"
+                tip-aa-max-msg="Group Name can contain maximum of 200 characters">
+            </div>
+        </div>
+        <div class="row tip-form-group" ng-if="!isNDUandNotTA">
+            <div class="col-xs-3 form-control-label">
+                <label class="control-label">Client</label>
+            </div>
+            <div class="col-xs-5">
+                <span class="k-widget k-dropdown">
+                    <span class="k-dropdown-wrap" style="width: 0px; border: 0;">
+                        <button class="btn btn-primary" ng-disabled="isNDUandNotTA && !group.client.loaded" ng-click="assignClient()">
+                            <span>Assign Client</span>
+                        </button>
+                        <span unselectable="on" class="k-icon k-i-arrow-s k-loading" ng-if="!group.client.loaded"></span>
+                        <span class="grey-text note-text" ng-if="group.client.loaded && group.client.clientData">{{group.client.clientData.clientName || group.client.clientData.ClientName}}</span>
+                    </span>
+                </span>
+            </div>
+        </div>
+        <div class="row tip-form-group" ng-if="isNDUandNotTA" has-error-block>
+            <div class="col-xs-3 form-control-label">
+                <label class="control-label required">Client</label>
+            </div>
+            <div class="col-xs-5">
+                <span class="k-widget k-dropdown">
+                    <span class="k-dropdown-wrap" style="width: 0px; border: 0;">
+                        <button class="btn btn-primary" ng-disabled="group.forceDisableAssignClient || !group.client.loaded" ng-click="assignClient()">
+                            <span>Assign Client</span>
+                        </button>
+                        <span unselectable="on" class="k-icon k-i-arrow-s k-loading" ng-if="!group.client.loaded"></span>
+                        <span class="grey-text note-text" ng-if="group.client.loaded && group.client.clientData">{{group.client.clientData.clientName || group.client.clientData.ClientName}}</span>
+                    </span>
+                </span>
+
+                <br/>
+
+                <input type="text" class="form-control" name="client" style="display: none;" ng-model="group.client.clientData.id" tip-aa-validation="groupCreateValidation" tip-aa-required-msg="Please select a client to proceed.">
+            </div>
+        </div>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-disabled="true">
+                <span class="glyphish glyphish-arrow-left icon-xs"></span>
+                Back
+        </button>
+        <button class="btn btn-secondary" ng-click="cancelChanges()">
+            Cancel
+        </button>
+        <button class="btn btn-primary" ng-click="createGroup()" ng-disabled="creatingGroupInProgress || !group.name || isNDUandNotTA && !group.client.clientData">
+            Create Group
+        </button>
+        <button class="btn btn-secondary" ng-click="continue()" ng-disabled="!group.name">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 2">
+    <div class="tab-content">
+        <div class="row">
+            <div class="col-md-12 group-controls-header">
+                <h2 class="title">
+                    Users
+                </h2>
+            </div>
+        </div>
+        <div class="form-group-controls-container">
+            <div class="row tip-form-group">
+                <div class="col-xs-12">
+                    <tip-aa-assign-users users="users" client-id="group.client.clientData.id" modules="authStatementsModules"></tip-aa-assign-users>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="back()">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="cancelChanges()">
+            Cancel
+        </button>
+        <button class="btn btn-primary" ng-click="createGroup()" ng-disabled="creatingGroupInProgress">
+            Create Group
+        </button>
+        <button class="btn btn-secondary" ng-click="!isNDUandNotTA && continue()" ng-disabled="isNDUandNotTA">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 3" ng-if="!isNDUandNotTA">
+    <div class="tab-content">
+        <div class="row">
+            <div class="col-md-12 group-controls-header">
+                <h2 class="title">
+                    Parent Groups
+                </h2>
+            </div>
+        </div>
+        <div class="form-group-controls-container">
+            <div class="well">
+                <span ng-repeat="group in groups" class="tip-tag tag-md tag-tall tag-buttons tag-disabled">
+                    <span class="group-name">{{group.name}}
+                        <i class="glyphish-plus-filled icon-xs group-remove" ng-click="removeGroup(group)"></i>
+                    </span>
+                </span>
+                <span class="tip-tag tag-md tag-tall tag-buttons tag-add-new" ng-click="assignGroups()">
+                    <span class="group-add-text">
+                        <i class="glyphish-plus-filled icon-xs group-add"></i>
+                         Add New
+                    </span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="back()">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="cancelChanges()">
+            Cancel
+        </button>
+        <button class="btn btn-primary" ng-click="createGroup()" ng-disabled="creatingGroupInProgress">
+            Create Group
+        </button>
+        <button class="btn btn-secondary" ng-click="continue()">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 4" ng-if="!isNDUandNotTA">
+    <div class="tab-content">
+        <div class="row">
+            <div class="col-xs-12">
+                <label class="control-label">Modules</label>
+            </div>
+        </div>
+        <div class="form-group-controls-container">
+            <select kendo-multi-select multiple="multiple" k-options="modulesOptions"
+                    k-rebind="modulesOptions" k-ng-model="selectedModules.list" ng-disabled="!group.client.clientData">
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <label class="control-label">Roles</label>
+            </div>
+        </div>
+        <div class="form-group-controls-container">
+            <div class="well">
+                <tip-aa-manage-roles
+                    assign-roles-modules="assignRolesModules"
+                    rm-roles="RMRoles"
+                    get-manage-restriction-message="getManageRestrictionMessage"
+                    has-non-deloitte-users="hasNonDeloitteUsers"></tip-aa-manage-roles>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="back()">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="cancelChanges()">
+            Cancel
+        </button>
+        <button class="btn btn-primary" ng-click="createGroup()" ng-disabled="creatingGroupInProgress">
+            Create Group
+        </button>
+        <button class="btn btn-secondary" ng-disabled="true">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>

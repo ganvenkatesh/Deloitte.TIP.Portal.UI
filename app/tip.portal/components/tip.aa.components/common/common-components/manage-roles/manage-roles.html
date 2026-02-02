@@ -1,0 +1,29 @@
+<div ng-repeat="item in assignRolesModules" class="row col-xs-12">
+    <div class="col-xs-12">
+        <label>{{item.module.name}}:</label>
+    </div>
+
+    <div class="col-xs-12">
+        <span ng-repeat="dataRole in item.roles | orderBy: 'role.name'" class="tip-tag tag-md tag-tall tag-buttons" ng-click="editRole($event, item.module, dataRole)">
+            <span class="group-name" title="{{dataRole.role.name}}">{{dataRole.role.name}}
+                <i class="glyphish-plus-filled icon-xs group-remove" ng-click="removeRole($event, item, dataRole.role.id)"></i>
+            </span>
+        </span>
+        <span class="tip-tag tag-md tag-tall tag-buttons tag-add-new" ng-click="assignRole(item)">
+            <span class="group-add-text">
+                <i class="glyphish-plus-filled icon-xs group-add"></i>
+                 Add New
+            </span>
+        </span>
+    </div>
+
+    <div ng-if="item.inheritedRoles && item.inheritedRoles.length" class="col-xs-12">
+        <label class="control-label">Roles that are inherited from the user’s groups and their parent groups:</label>
+        <br/>
+
+        <span ng-repeat="role in item.inheritedRoles" class="tip-tag tag-md tag-tall tag-buttons tag-disabled">
+            <span class="group-name" title="{{role.name + ' (' + role.group.name + ')'}}">{{role.name + ' (' + role.group.name + ')'}}</span>
+        </span>
+    </div>
+    <hr/>
+</div>

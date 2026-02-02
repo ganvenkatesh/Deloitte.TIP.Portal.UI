@@ -1,0 +1,113 @@
+﻿@charset "UTF-8";
+
+.tip-loading {
+    z-index: 1051;
+}
+
+@import "partials/_variables.scss";
+@import "partials/_mixins.scss";
+@import "partials/_aa.non-deloitte-user-details.scss";
+@import "partials/_aa.non-deloitte-user-create.scss";
+@import "partials/_aa.user-manage.deloitte-user.scss";
+@import "partials/_aa.component.kendo-popup.scss";
+@import "partials/_components.scss";
+@import "partials/_tipui-overwrites.scss";
+@import "partials/_wizard.component.scss";
+@import "partials/_module-selector-scrollbar.scss";
+@import "partials/_sds.screens.scss";
+@import "partials/_navigation.variables.scss";
+@import "partials/_navigation.top.scss";
+@import "partials/_navigation.left.scss";
+@import "partials/_navigation.context-bar.scss";
+@import "partials/_navigation.footer.scss";
+@import "partials/_bootstrap-overwrites.scss";
+
+/*Color variables begin here*/
+$black: #222;
+$white: #fff;
+$border-color: #CAD0D8;
+$tile-hover-color: rgba(60, 80, 129, 0.05);
+$blue-33: #335291;
+/*Color variables begin here*/
+
+/*PX variables begin here*/
+
+/*PX variables end here*/
+
+/*Global sass classes begin here - These are reusable common classes*/
+@mixin border-all($width, $style, $color) {
+  border-width: $width;
+  border-style: $style;
+  border-color: $color;
+}
+.border{
+   @include border-all(1px, solid, $border-color);
+}
+.border-t{
+   @include border-all(1px 0 0 0, solid, $border-color);
+}
+.border-r{
+   @include border-all(0 1px 0 0, solid, $border-color);
+}
+.border-b{
+   @include border-all(0 0 1px 0, solid, $border-color);
+}
+.border-tb{
+   @include border-all(1px 0 1px 0, solid, $border-color);
+}
+.border-rl{
+   @include border-all(0 1px 0 1px, solid, $border-color);
+}
+.border-ltr{
+   @include border-all(1px 1px 0 1px, solid, $border-color);
+}
+.border-lbr{
+   @include border-all(0 1px 1px 1px, solid, $border-color);
+}
+.label-has-error {
+    color: #d9534f;
+}
+@mixin border-radius($radius) {
+  -webkit-border-radius: $radius;
+     -moz-border-radius: $radius;
+      -ms-border-radius: $radius;
+          border-radius: $radius;
+}
+@mixin center-hv(){
+    display: flex;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    justify-content: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    align-items: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+}
+
+h1.title {
+    margin-bottom: 20px;
+}
+html, body {
+    height: 100%;
+}
+
+body {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    position: relative;
+    min-height: 100%;
+    padding-bottom: 100px;
+}
+/*Global sass classes end here*/
+
+@import "compass/css3/animation";
+@import "partials/_variables";
+@import "partials/_mixins";
+@import "partials/_images";
+@import "partials/_modules.selector";
+@import "partials/_left-panel.helper";
+@import "partials/_ns.popover.helper";
+@import "partials/_contact-us.component";
+@import "partials/_tiles";
+@import "partials/_aa.component.scss";

@@ -1,0 +1,20 @@
+<div>
+    <div class="modal-header">
+        <h1 class="modal-title">{{kendoWindowTitle}}</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="confirmationWindow.close()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p>
+                <span>{{confirmation.text}} <b>{{confirmation.name}}</b>?
+                </span>
+            </p>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="confirmationWindow.close()">Cancel
+        </button>
+        <button class="btn btn-primary"  ng-click="confirmation.ok()" data-test="ok-btn">Ok
+        </button>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="tipui-searchConfig">
+    <tip-aa-client-search-form configuration="moduleOptions.formConfiguration"
+                               grids="moduleOptions.grids"></tip-aa-client-search-form>
+    <div ng-if="searchPerformed" ng-switch="selectedSearchTypes">
+        <div class="row" style="padding-top: 15px; padding-left: 15px; padding-right: 15px">
+            <tip-grid ng-switch-when="localClient"
+                      widget-id="localClientDataGrid"
+                      selected-rows="selectedRows"
+                      grid-data-source="moduleOptions.grids.localClient.dataSource"
+                      options="moduleOptions.grids.localClient.options"></tip-grid>
+            <tip-grid ng-switch-when="globalClient"
+                      widget-id="globalClientDataGrid"
+                      selected-rows="selectedRows"
+                      grid-data-source="moduleOptions.grids.globalClient.dataSource"
+                      options="moduleOptions.grids.globalClient.options"></tip-grid>
+        </div>
+    </div>
+</div>

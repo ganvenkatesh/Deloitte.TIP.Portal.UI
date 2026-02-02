@@ -1,0 +1,28 @@
+<div>
+    <div kendo-window="assignUsersWindow" k-options="assignUsersWindow"></div>
+
+	<div class="row" ng-if="currentModule">
+	    <div class="col-xs-12" ng-if="isPlatformAdmin && numberOfUsers">
+	        {{numberOfUsers}} user(s) from the group will not have access to some modules. They will not be able to use permissions provided by the group on the module(s) they are not assigned. 
+	    </div>
+	    <div class="col-xs-12" ng-if="!isPlatformAdmin && numberOfUsers">
+        	{{numberOfUsers}} user(s) from the group will not have access to {{currentModule.title}}. They will not be able to use {{currentModule.title}} permissions.
+	    </div>
+	</div>
+
+	<div class="row" ng-show="numberOfUsers">
+	    <div class="col-xs-12">
+	        <div class="checkbox">
+	            <label class="p-l-0">
+	            	<input type="checkbox" ng-change="toggleMissingModulesFilter()" ng-model="missingModulesFilterState"/>
+	            	<span></span>Display ONLY users that miss assignment to some modules of the group.
+	            </label>
+	        </div>
+	    </div>
+	</div>
+
+    <tip-grid   widget-id="usersGroupManagmenId"
+                grid-data-source="usersGroupManagmentDataSource"
+                options="usersGroupManagmentOptions">
+    </tip-grid>
+</div>

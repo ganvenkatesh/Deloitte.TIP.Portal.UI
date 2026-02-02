@@ -1,0 +1,132 @@
+<div class="secondary-nav navbar navbar-fixed-top">
+    <style>
+        .dropdown-menu {
+            background-color: #0c090c;
+        }
+        .dropdown-menu>li:hover{
+            background-color: #86BC25;
+        }
+        .dropdown-submenu {
+            position: relative;
+            width: 100%;
+        }
+
+        .dropdown-submenu>.dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -6px;
+            margin-left: -1px;
+            -webkit-border-radius: 0 6px 6px 6px;
+            -moz-border-radius: 0 6px 6px;
+            border-radius: 0 6px 6px 6px;
+            width: 100%;
+        }
+
+        .dropdown-submenu:hover>.dropdown-menu {
+            display: block;
+            width: 100%;
+        }
+
+        .dropdown-submenu:after {
+            display: block;
+            content: " ";
+            float: right;
+            width: 0;
+            height: 0;
+            border-color: transparent;
+            border-style: solid;
+            border-width: 5px 0 5px 5px;
+            border-left-color: #ccc;
+            margin-top: 5px;
+            margin-right: -10px;
+
+        }
+
+        /*.dropdown-submenu:hover>a:after {
+            border-left-color: #fff;
+        }*/
+
+        .dropdown-submenu.pull-left {
+            float: none;
+        }
+
+        .dropdown-submenu.pull-left>.dropdown-menu {
+            left: -100%;
+            margin-left: 10px;
+            -webkit-border-radius: 6px 0 6px 6px;
+            -moz-border-radius: 6px 0 6px 6px;
+            border-radius: 6px 0 6px 6px;
+        }
+        .dropdown-menu > li > a.left-menu-L3-link:hover {
+            background-color: transparent;
+        }
+
+
+
+    </style>
+    <module-selector modules="userModules" current-module="activeModule"></module-selector>
+
+	<ul class="secondary-content">
+		<li ng-repeat="menuItem in currentTopMenuItems"
+            class="top"
+		    ng-hide="menuItem.isHidden() === true"
+		    ng-if="menuItem.title && menuItem.show !== false && hasPermissions(menuItem)"
+		    ng-class="{selected: isActive(menuItem) || (menuItem.isActive && menuItem.isActive())}">
+			<div class="title" ng-hide="menuItem.isHidden() === true" ng-switch on="menuItem.renderType">
+				<a ng-if="menuItem.externalHref" href="{{menuItem.externalHref}}"
+				   ng-disabled="menuItem.isDisabled() === true"
+				   ng-attr-target="{{menuItem.target}}">{{menuItem.title}}</a>
+				<div ng-switch-when="dropdown">
+
+                    <a ng-if="menuItem.sref"
+                        class="dropdown-toggle"
+                        role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+				        ng-disabled="menuItem.isDisabled() === true"
+                        ng-click="menuItem.isDisabled() !== true && selectTopMenu(menuItem)">{{menuItem.title}}
+                        <div class="dropdown-toggle-caret pull-right" style="margin-right: 15px">
+                            <span class="caret" style="border-top-color:white"></span>
+                        </div>
+                    </a>
+
+                    <ul class="dropdown-menu multi-level" aria-labelledby="dropdownMenuLink">
+                        <li ng-repeat="L2 in currentLeftMenuItems"
+                            ng-if="hasPermissions(L2)"
+                            class="dropdown-submenu"
+                            style="padding: 15px 30px 13px 30px; color: #FFF; text-decoration: none; width: 100%;height: 100%; white-space: nowrap">
+
+                                {{L2.title}}
+                                <ul class="dropdown-menu">
+
+                                    <li ng ng-repeat="L3 in L2.elements"
+                                        ng-if="(angular.isUndefined(L3.showIfOpened) || !L3.showIfOpened || (L3.showIfOpened && currentState.name === L3.sref)) && hasPermissions(L3)">
+                                        <a class="left-menu-L3-link"
+                                           ng-if="L3.visible !== false && L3.link !== '' && L3.sref === undefined || L3.sref === ''"
+                                           ng-attr-href="{{L3.link}}" ng-disabled="L3.enable === false">{{L3.title}}</a>
+                                        <a class="left-menu-L3-link"
+                                           ng-if="L3.visible !== false && L3.sref !== '' && L3.link === undefined || L3.link === ''"
+                                           ng-click="L3.enable !== false && itemSelect(L3)" ng-disabled="L3.enable === false">{{L3.title}}</a>
+                                    </li>
+
+                                </ul>
+
+                        </li>
+                    </ul>
+                </div>
+                <a ng-switch-default
+                   ng-if="menuItem.sref"
+                   ng-disabled="menuItem.isDisabled() === true"
+                   ng-click="menuItem.isDisabled() !== true && selectAndNavigateToTopMenu(menuItem)">{{menuItem.title}}
+                </a>
+                <a ng-if="menuItem.redirectTo"
+                    ng-disabled="menuItem.isDisabled() === true"
+                    ng-click="menuItem.isDisabled() !== true && redirectToServiceNow(menuItem.redirectTo)">{{menuItem.title}}</a>
+				<a ng-if="menuItem.click"
+				   ng-disabled="menuItem.isDisabled() === true"
+				   ng-click="menuItem.isDisabled() !== true && menuItem.click()">{{menuItem.title}}</a>
+			</div>
+		</li>
+	</ul>
+	<div class="pull-right toggle-filter" ng-show="contextBarIcon">
+		<a class="glyphish-filter icon-sm" ng-click="toggleContextBar()"></a>
+	</div>
+</div>

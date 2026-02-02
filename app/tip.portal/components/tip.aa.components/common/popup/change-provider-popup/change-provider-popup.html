@@ -1,0 +1,49 @@
+<div ng-controller="tip.portal.components.aa.popup.ChangeProviderController">
+    <div class="modal-header">
+        <h1 class="modal-title">Change User Provider</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>User Type</label>
+            </div>
+            <div class="col-xs-8 radio">
+                <label class="col-lg-3">
+                    <input type="radio" name="userStatus" ng-disabled="showingListOfProvidersLoader" ng-click="userTypeChange(userTypes.AA)" ng-checked="selectedUserType === userTypes.AA"/>
+                    <span ng-class="showingListOfProvidersLoader ? 'disabled' : ''"></span>
+                    A&A
+                </label>
+                <label class="col-lg-4">
+                    <input type="radio" name="userStatus" ng-disabled="listOfAssignedProviders.length < 2 || showingListOfProvidersLoader" ng-click="userTypeChange(userTypes.FEDERATED)" ng-checked="selectedUserType === userTypes.FEDERATED"/>
+                    <span ng-class="listOfAssignedProviders.length < 2 || showingListOfProvidersLoader ? 'disabled' : ''"></span>
+                    Federated SSO
+                </label>
+            </div>
+        </div>
+        
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Provider Name</label>
+            </div>
+            <div class="col-xs-5 provider-list">
+                <select kendo-drop-down-list
+                        style="width: 100%;"
+                        ng-disabled="selectedUserType === userTypes.AA"
+                        k-options="providerOptions"
+                        k-rebind="providerOptions"
+                        k-ng-model="provider.selectedProvider">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="closeWindow()">Cancel
+        </button>
+        <button class="btn btn-primary"
+                ng-click="updateProvider()"
+                ng-disabled="updateProviderInProgress || initialStateProviderId === provider.selectedProvider.providerId"
+                data-test="ok-btn">Update
+        </button>
+    </div>
+</div>

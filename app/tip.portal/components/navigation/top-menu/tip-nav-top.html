@@ -1,0 +1,57 @@
+<header id="navbar" class="navbar navbar-fixed-top" xmlns="http://www.w3.org/1999/html">
+    <div class="pull-left header-left">
+        <div class="logo"></div>
+    </div>
+    <div id="module-long-name" class="header-title"><h2>{{selectedModuleLongName}}</h2></div>
+    <div class="pull-right i-user-info header-right">
+        <i class="glyphish-male icon-sm"
+           ng-click="checkUserLoginStatus()"
+           ns-popover
+           ns-popover-template="user-menu-popover"
+           ns-popover-trigger="click"
+           ns-popover-placement="bottom|right"
+           ns-popover-hide-on-inside-click="true"
+           ns-popover-theme="ns-popover-tooltip-theme"></i>
+    </div>
+    <div class="pull-right i-activity header-right" tip-has-permissions="wrenchConfig">
+        <a ng-click="goToAdminScreens()">
+            <i class="glyphish-wrench icon-sm"></i>
+        </a>
+    </div>
+
+    <div tip-packages-version></div>
+
+    <div class="pull-right i-search header-right" ng-if="showSearchIcon">
+        <i class="glyphish-search icon-sm"></i>
+    </div>
+
+    <script type="text/ng-template" id="user-menu-popover">
+        <div class="triangle"></div>
+        <div class="ns-popover-tooltip user-menu">
+            <div class="popover-content" ng-show="userLoggedIn">
+                <ul>
+                    <li>
+                        <label class="user-menu-username"
+                               uib-tooltip="{{profile.given_name}} {{profile.family_name}}"
+                               ng-mouseenter="isEllipsis($event)"
+                               tooltip-enable="isEllipsisActive"
+                               tooltip-class="user-menu-tooltip"
+                               tooltip-append-to-body="true">
+                            <span class="pull-left blue-grey glyphish-male action-icon icon-sm"></span>
+                            {{profile.given_name}} {{profile.family_name}}
+                        </label>
+                    </li>
+                    <li ng-repeat="link in links track by $index" ng-click="goTo(link.sref)"
+                        ng-if="hasPermissions(link)">
+                        <span class="pull-left blue-grey {{link.iconClass}} action-icon icon-sm"></span>
+                        {{link.title}}
+                    </li>
+                    <li ng-click="logout()">
+                        <span class="pull-left blue-grey glyphish-login-logout action-icon icon-sm"></span>
+                        Logout
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </script>
+</header>

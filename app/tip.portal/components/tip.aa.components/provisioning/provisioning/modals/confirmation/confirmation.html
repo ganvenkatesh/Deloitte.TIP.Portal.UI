@@ -1,0 +1,13 @@
+<div ng-controller="tip.portal.components.aa.provisioning.ProvisioningConfirmationController">
+    <div class="modal-header">
+        <h1 class="modal-title">{{kendoWindowTitle}}</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="cancel()"></i>
+    </div>
+    <div class="modal-body" kendo-validator="validator">
+        <p>Are you sure you want to {{currentItem.action}} {{currentItem.item.firstName}} {{currentItem.item.lastName}}?</p>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="cancel()">Cancel</button>
+        <button class="btn btn-primary" ng-click="continueAction()">Continue</button>
+    </div>
+</div>

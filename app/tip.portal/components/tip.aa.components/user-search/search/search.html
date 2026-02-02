@@ -1,0 +1,19 @@
+<div kendo-window="changeProviderWindow" k-options="changeProviderOptions"></div>
+
+<tip-aa-user-search-form configuration="moduleOptions.formConfiguration" grids="moduleOptions.grids" search-type="searchType"></tip-aa-user-search-form>
+
+<div ng-if="searchPerformed" ng-switch="selectedEntityType">
+    <tip-grid 	ng-switch-when="deloitteUser"
+                widget-id="{{deloitteUserWidgetId}}"
+                grid-data-source="moduleOptions.grids.deloitteUser.dataSource"
+                options="moduleOptions.grids.deloitteUser.options"
+                presets="presets"></tip-grid>
+
+    <tip-grid 	ng-switch-when="nonDeloitteUser"
+                widget-id="{{nonDeloitteUserWidgetId}}"
+                grid-data-source="moduleOptions.grids.nonDeloitteUser.dataSource"
+                options="moduleOptions.grids.nonDeloitteUser.options"
+                presets="presets">
+
+    </tip-grid>
+</div>

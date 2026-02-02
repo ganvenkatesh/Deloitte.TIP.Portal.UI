@@ -1,0 +1,19 @@
+<div class="footer text-center row">
+    <p class="col-xs-12" ng-if="module.memberFirm != 'GLOBAL'">
+        Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited, a UK private company limited by guarantee (&#8220;DTTL&#8221;), its network of member firms, and their related entities.
+        DTTL and each of its member firms are legally separate and independent entities.  DTTL (also referred to as &#8220;Deloitte Global&#8221;) does not provide services to clients.
+        Please see <a href="http://www.deloitte.com/about" target="_blank">www.deloitte.com/about</a> for a more detailed description of DTTL and its member firms.
+    </p>
+    <p class="col-xs-12" ng-if="module.memberFirm == 'GLOBAL'">
+        Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited, a UK private company limited by guarantee (&#8220;DTTL&#8221;), its network of member firms, and their related entities.
+        DTTL and each of its member firms are legally separate and independent entities.  DTTL (also referred to as &#8220;Deloitte Global&#8221;) does not provide services to clients.
+        Please see <a href="http://www.deloitte.com/about" target="_blank">www.deloitte.com/about</a> for a more detailed description of DTTL and its member firms.
+    </p>
+    <ul class="footer-links list-inline col-xs-12">
+        <li>&#169; {{currentYear}}.</li>
+        <li><a class="footerLink" ng-click="displayModal('TOU')">Terms of Use</a></li>
+        <li ng-if="privacy"><a class="footerLink" ng-click="displayModal('PRIV')">Privacy</a></li>
+        <li><a class="footerLink" ng-click="goToContactUs()" >Contact Support</a></li>
+        <li><a class="footerLink" href="http://www2.deloitte.com/global/en/pages/about-deloitte/articles/about-deloitte.html" target="_blank">About Deloitte US</a></li>
+    </ul>
+</div>

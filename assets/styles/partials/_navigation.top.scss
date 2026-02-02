@@ -1,0 +1,732 @@
+header#navbar {
+    height: $header-height;
+    background: $header-color;
+    z-index: 1000;
+    padding: 0px 25px;
+    color: $white;
+
+    .header-left, .header-right, .user-info {
+        position: relative;
+        top: 50%;
+        -moz-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        -o-transform: translateY(-50%);
+        -webkit-transform: translateY(-50%);
+        transform: translateY(-50%);
+    }
+
+    .header-left {
+        float: left;
+    }
+
+    .header-right {
+        float: right;
+
+        .alerts-container {
+            display: inline-block;
+        }
+
+        .alerts {
+            display: inline-block;
+
+            .num-alerts {
+                font-size: 12px;
+                color: $white;
+                left: 68px;
+                top: -20px;
+                position: absolute;
+                background: #80b913;
+                padding: 4px;
+                width: 25px;
+                text-align: center;
+                border-radius: $border-radius;
+
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    i {
+        margin-left: 20px;
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    .i-search {
+        font-size: 20px;
+    }
+
+    .global-search {
+        @include vertical-align;
+        width: 300px;
+        margin: 0 auto;
+    }
+
+    .i-user-info {
+        font-size: 22px;
+        display: inline-block;
+    }
+
+    .i-activity {
+        font-size: 20px;
+
+        .flag {
+            font-size: 10px;
+            position: absolute;
+            top: -12px;
+            padding: 3px 6px;
+            background-color: $deloitte-Green;
+            margin-left: 35px;
+        }
+        //This was brought over from tipui.scss file line 312
+        /* TIP UI KIT require it */
+        a{
+            text-decoration: none;
+            color: $white;
+        }
+    }
+    .logo {
+        background-image: url('data:image/jpeg;base64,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ZCBVbnRGI1JsdAAAAAAAAAAAAAAAAFJzbHRVbnRGI1B4bEBywAAAAAAAAAAACnZlY3RvckRhdGFib29sAQAAAABQZ1BzZW51bQAAAABQZ1BzAAAAAFBnUEMAAAAATGVmdFVudEYjUmx0AAAAAAAAAAAAAAAAVG9wIFVudEYjUmx0AAAAAAAAAAAAAAAAU2NsIFVudEYjUHJjQFkAAAAAAAAAAAAQY3JvcFdoZW5QcmludGluZ2Jvb2wAAAAADmNyb3BSZWN0Qm90dG9tbG9uZwAAAAAAAAAMY3JvcFJlY3RMZWZ0bG9uZwAAAAAAAAANY3JvcFJlY3RSaWdodGxvbmcAAAAAAAAAC2Nyb3BSZWN0VG9wbG9uZwAAAAAAOEJJTQPtAAAAAAAQASwAAAABAAEBLAAAAAEAAThCSU0EJgAAAAAADgAAAAAAAAAAAAA/gAAAOEJJTQPyAAAAAAAKAAD///////8AADhCSU0EDQAAAAAABAAAAB44QklNBBkAAAAAAAQAAAAeOEJJTQPzAAAAAAAJAAAAAAAAAAABADhCSU0nEAAAAAAACgABAAAAAAAAAAI4QklNA/UAAAAAAEgAL2ZmAAEAbGZmAAYAAAAAAAEAL2ZmAAEAoZmaAAYAAAAAAAEAMgAAAAEAWgAAAAYAAAAAAAEANQAAAAEALQAAAAYAAAAAAAE4QklNA/gAAAAAAHAAAP////////////////////////////8D6AAAAAD/////////////////////////////A+gAAAAA/////////////////////////////wPoAAAAAP////////////////////////////8D6AAAOEJJTQQIAAAAAAAQAAAAAQAAAkAAAAJAAAAAADhCSU0EHgAAAAAABAAAAAA4QklNBBoAAAAAA0sAAAAGAAAAAAAAAAAAAAAiAAAAtgAAAAsARABFAEwAXwBTAEUAQwBfAFIARwBCAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAC2AAAAIgAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAbnVsbAAAAAIAAAAGYm91bmRzT2JqYwAAAAEAAAAAAABSY3QxAAAABAAAAABUb3AgbG9uZwAAAAAAAAAATGVmdGxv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ZG9iZSBYTVAgQ29yZSA1LjYtYzExMSA3OS4xNTgzMjUsIDIwMTUvMDkvMTAtMDE6MTA6MjAgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChNYWNpbnRvc2gpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAxNi0wNC0wNFQxMDoyOTowOCswMTowMCIgeG1wOk1vZGlmeURhdGU9IjIwMTYtMDctMjlUMTY6NTY6MzctMDU6MDAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMTYtMDctMjlUMTY6NTY6MzctMDU6MDAiIGRjOmZvcm1hdD0iaW1hZ2UvanBlZyIgcGhvdG9zaG9wOkxlZ2FjeUlQVENEaWdlc3Q9IjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmJiYWE5OWUzLWE0MmUtNGQyZC1hYzhmLTZhYzUzZGJkMDhlNCIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjczZTMwM2E3LTk1ZTMtMTE3OS05Y2QzLWZjNTk0MzQ0ZjZiMCIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjk1NWEzMDg2LWJkZTUtNDViYy04NDMzLWJiMmVjMDUzMWMzNyI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6OTU1YTMwODYtYmRlNS00NWJjLTg0MzMtYmIyZWMwNTMxYzM3IiBzdEV2dDp3aGVuPSIyMDE2LTA0LTA0VDEwOjI5OjA4KzAxOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxNSAoTWFjaW50b3NoKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY29udmVydGVkIiBzdEV2dDpwYXJhbWV0ZXJzPSJmcm9tIGltYWdlL3BuZyB0byBpbWFnZS9qcGVnIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDo1OWViMjZhYS05ZDUzLTQ1M2YtYjRiOC0yZGQwNzVhMmU5MGQiIHN0RXZ0OndoZW49IjIwMTYtMDQtMDRUMTA6MzA6MjArMDE6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChNYWNpbnRvc2gpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpiYmFhOTllMy1hNDJlLTRkMmQtYWM4Zi02YWM1M2RiZDA4ZTQiIHN0RXZ0OndoZW49IjIwMTYtMDctMjlUMTY6NTY6MzctMDU6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChNYWNpbnRvc2gpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDwvcmRmOlNlcT4gPC94bXBNTTpIaXN0b3J5PiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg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');
+        background-size: 182px 34px;
+        background-repeat: no-repeat;
+        width: 182px;
+        height:34px;
+        display: block;
+    }
+}
+
+.secondary-nav {
+    height: $secondary-nav-height;
+    color: $white;
+    //This color was brought in from tipui.scss line 376
+    //$seondary-nav-bg-color = $dark-grey-blue which contains the same hex #364760
+    //I decided to update this with the color suggested in tipui.scss for clarity
+    background: $black;
+    margin-top: $header-height;
+    border-bottom: 2px $green-background solid;
+    border-top: 1px $border-grey solid;
+    z-index: 1031;
+
+    .filter-bar-visible-2 & {
+        border-bottom: 2px $button-grey-pressed solid;
+    }
+
+    .filter-bar-visible-1 & {
+        border-bottom: 2px $button-grey-pressed solid;
+    }
+
+    .secondary-left {
+        font-size: 18px;
+        padding: 0 20px 0 0;
+        display: inline-block;
+        float: left;
+        background: $green-background;
+        height: 100%;
+        width: 230px;
+
+        #home-button {
+            color: $white;
+        }
+
+        .selected-item {
+            @include vertical-align;
+            float: left;
+            padding-left: 25px;
+            width: 100%;
+
+            &:hover {
+                cursor: pointer;
+            }
+
+            i {
+                font-size: 16px;
+            }
+
+
+
+            .dropdown-toggle {
+                font-size: 16px;
+                position: relative;
+                right: 0;
+
+                .dropdown-toggle-title {
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    display: inline-block;
+                    white-space: nowrap;
+                }
+
+                .dropdown-toggle-caret {
+                   // margin-left: 20px;
+
+                    .caret {
+                        border-top-color: $white;
+                    }
+                }
+            }
+        }
+
+        .vertical-line {
+            @include vertical-align;
+            float: left;
+            border-left: 1px solid $white;
+            height: 40px;
+        }
+
+        i.icon {
+            float: left;
+            @include vertical-align;
+            font-size: 22px;
+            margin-right: 20px;
+        }
+    }
+
+    ul.secondary-content {
+        @include vertical-align;
+        //This was brough in from tipui.scss line 338
+        padding-right: 37px;
+        li.top {
+            @include vertical-align;
+            font-size: 14px;
+            color: $white;
+            list-style: none;
+            float: left;
+            margin-left: 5px;
+            height: 100%;
+            //border-radius: 5px;
+
+            &.selected {
+                background: $green-background;
+            }
+
+            &:hover {
+                cursor: pointer;
+                background: $green-background;
+            }
+
+            .title {
+                padding: 15px 0 13px 0;
+                position: relative;
+                top: 50%;
+                //@include vertical-align;
+                float: left;
+
+                a {
+                    padding: 15px 30px 13px 30px;
+                    color: $white;
+                    text-decoration: none;
+                    width: 100%;
+                    height: 100%
+                }
+                //This was brought over from tipui.scss line 778
+                a[disabled='disabled'] {
+                    opacity: 0.3;
+                    filter: alpha(opacity=30);
+                    cursor: not-allowed;
+                }
+            }
+
+            &.filter-toggle {
+                float: right;
+                border-left: 1px solid #4f5e78;
+                width: 170px;
+            }
+        }
+    }
+
+    .toggle-filter {
+        font-size: 24px;
+
+        i {
+            color: $white;
+            margin-right: 20px;
+            font-size: 21px;
+        }
+
+        &:hover {
+            cursor: pointer;
+        }
+        //This was brought in from tipui.scss line 328
+        .glyphish-filter {
+            text-decoration: none;
+            outline: 0;
+            outline-offset: 0;
+            color: white;
+            position: static;
+            right: 11px;
+            top: 85px;
+            width: 53px;
+            padding-top: 14px;
+            padding-bottom: 9px;
+            padding-left: 14px;
+            padding-right: 14px;
+            &:hover {
+                background-color: $green-background;
+            }
+            .filter-bar-visible-2 & {
+                background-color: $green-background;
+            }
+            .filter-bar-visible-1 & {
+                background-color: $green-background;
+            }
+        }
+    }
+}
+
+.filter-nav {
+    height: $third-nav-height;
+    margin-top: ($header-height + $secondary-nav-height);
+    background: $medium-grey;
+    color: #000;
+    font-size: 14px;
+    border-bottom: 1px solid #CAD0D7;
+    .filter-bar-closed & {
+        display: none;
+    }
+
+    ul.filters {
+        float: left;
+        padding: 0;
+        height: $third-nav-height;
+
+        > li {
+            background-color: $white;
+            padding: 0 10px 0 5px;
+            margin-right: 20px;
+            border-radius: 3px;
+            @include vertical-align;
+            list-style: none;
+            float: left;
+            border: 1px solid #cad0d7;
+            font-weight: 300;
+            line-height: 30px;
+            font-size: 14px;
+
+            &.filter-input {
+                font-size: 14px;
+                margin-left: 20px;
+                padding: 0;
+                border: none;
+
+                .btn-dropdown {
+                    font-weight: 300;
+                }
+            }
+
+            .filter-type {
+                font-size: 9px;
+                font-weight: 300;
+                color: $white;
+                padding: 3px 6px;
+                border-radius: 3px;
+                position: relative;
+                top: -8px;
+                left: -6px;
+
+                &.year {
+                    background-color: $grey-green;
+                }
+
+                &.jurisdiction {
+                    background-color: $orange;
+                }
+
+                &.entity {
+                    background-color: $sky-blue;
+                }
+
+                &.client {
+                    background-color: #a27ec0;
+                }
+            }
+
+            .close-btn {
+                margin-left: 10px;
+                color: #c3ccde;
+                cursor: pointer;
+
+                img {
+                    width: 8px;
+                }
+            }
+        }
+    }
+
+    .tag-actions {
+        @include vertical-align;
+        cursor: pointer;
+        color: #000;
+        font-size: 16px;
+        margin-right: 15px;
+
+        .menu-filter-label {
+            vertical-align: middle;
+            font-family: "Open Sans SemiBold";
+            //This was brought over from tipui.scss line 342
+            margin: 0px 0px 0px 0px;
+        }
+
+        i {
+            margin-left: 6px;
+            width: 48px;
+            height: 48px;
+
+            &.glyphish-star-filled {
+                color: $yellow;
+                font-size: 28px;
+            }
+        }
+    }
+
+    .add-filter.btn {
+        position: relative;
+        /*margin-top: 7px;*/
+        margin-left: 20px;
+        padding-left: 55px;
+        padding-right: 25px;
+        &:first-child {
+            margin-left: 20px;
+        }
+        i {
+            position: absolute;
+            display: inline-block;
+            font-size: 18px;
+            padding-right: 5px;
+            line-height: 20px;
+            color: $dark-blue;
+            left: 25px;
+            top: 5px;
+        }
+    }
+    .separator {
+        display: inline-block;
+        height: 38px;
+        width: 1px;
+        background: #ccc;
+        margin: 0 12px;
+        vertical-align: middle;
+    }
+    .filters {
+        padding-top: 7px;
+        display: inline-block;
+        height: 100%;
+        vertical-align: middle;
+    }
+    .filter-tag {
+        position: relative;
+        vertical-align: middle;
+        display: inline-block;
+        border: 1px solid #ccc;
+        border-radius: 0px;
+        background: white;
+        padding: 0 12px 0 25px;
+        line-height: 33px;
+        margin-right: 15px;
+        font-size: 13px;
+        &:before {
+            border-radius: 3px;
+            left: 0;
+            top: 0;
+            height: 15px;
+            position: absolute;
+            padding: 2px 6px;
+            text-align: center;
+            line-height: 10px;
+            color: white;
+            font-size: 8px;
+            font-weight: 700;
+        }
+        &.Client {
+            &:before {
+                content: "C";
+                background: #a27ec0;
+            }
+        }
+        &.Entity {
+            &:before {
+                content: "E";
+                background: $sky-blue;
+            }
+        }
+        &.Jurisdiction {
+            &:before {
+                content: "J";
+                background: $orange;
+            }
+        }
+        i {
+            font-weight: 700;
+            font-size: 12px;
+            color: $white;
+            padding-left: 20px;
+            cursor: pointer;
+        }
+    }
+
+    .close-button {
+        font-size: 24px;
+        margin: 8px 20px;
+        transform: rotate(45deg);
+        cursor: pointer;
+    }
+}
+
+.dropdown-menu {
+    min-width: 157px;
+
+    &.modules {
+        color: $white;
+        background-color: $green-background;
+        border-radius: 0;
+        box-shadow: none;
+        font-weight: 500;
+        font-size: 16px;
+        padding: 0;
+        margin-top: 14px;
+        border: none;
+        min-width: 230px;
+
+        .filter-bar-visible-2 & {
+            margin-top: 12px;
+        }
+
+        .filter-bar-visible-1 & {
+            margin-top: 12px;
+        }
+
+        .module-col {
+            float: left;
+            margin-right: 15px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .title {
+            padding-left: 15px;
+            color: #244188;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #c8cfd7;
+
+            span {
+                margin-right: 30px;
+
+                &.bold {
+                    font-weight: 700;
+                }
+            }
+        }
+
+        ul {
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            height: 100%;
+
+            li {
+                list-style: none;
+                width: 100%;
+                padding: 10px 25px 10px 25px;
+
+                &:hover {
+                    background: $green-high-background;
+                }
+                //This was brough over from tipui.scss line 323
+                a{
+                    color: white;
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+    //This was added from tipui.scss file beginning on line 815
+    > li.group{
+        > span {
+            display: block;
+            padding: 5px 10px;
+            font-weight: bold;
+            background-color: #e5e5e5;
+            color: #333;
+        }
+        > ul {
+            padding: 5px 0;
+            margin: 2px 0 0;
+            font-size: 14px;
+            text-align: left;
+            list-style: none;
+            background-color: #fff;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            > li {
+                > a {
+                    display: block;
+                    padding: 3px 25px;
+                    clear: both;
+                    font-weight: 400;
+                    color: #333;
+                    white-space: nowrap;
+                    &:focus, &:hover{
+                        color: #262626;
+                        text-decoration: none;
+                        background-color: #f5f5f5;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.activity-num {
+    position: absolute;
+    font-size: 10px;
+    top: -10px;
+    right: -10px;
+    background-color: $deloitte-Green;
+    color: white;
+    border-radius: 3px;
+    padding: 2px 4px 4px 4px;
+}
+
+//This was brought over from tipui.scss line 357 - 374but I am not sure if this is being use
+.secondary-left-home {
+    padding: 20px;
+    display: inline-block;
+    float: left;
+    background: #00A1DE;
+    height: 100%;
+    width: 100px;
+    a, a:hover{
+        text-decoration: none;
+        padding: 8px 30px 8px 10px;
+        font-size: 20px;
+        outline: 0;
+        outline-offset: 0;
+        color: white;
+        border-right: 1px solid white;
+    }
+}
+
+/*new - this is part of navbar toggle filter menu and it was brought from tipui.scss line 462 - 574 */
+.animate-show {
+    opacity: 1;
+    &.ng-hide-add, &.ng-hide-remove{
+        -webkit-transition: all linear 0.5s;
+        transition: all linear 0.5s;
+    }
+    &.ng-hide {
+        opacity: 0;
+    }
+}
+
+.tip-nav-top-filter-panel{
+    .tag-list {
+        width: 90%;
+        > li {
+            -webkit-transform: none;
+            -ms-transform: none;
+            transform: none;
+            top: auto;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+    }
+}
+
+.tip-nav-top-filter-group {
+    height: 52px;
+}
+
+.filter-operator {
+    color: #FFF;
+    padding: 2px 3px 4px 6px;
+    border-radius: 3px;
+    background-color: lightskyblue;
+    margin-left: 5px;
+    a:hover {
+        text-decoration: none;
+    }
+}
+
+.filter-manager{
+    padding: 11px 0 11px 15px;
+    .form-control-feedback {
+        pointer-events: auto;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .input-group{
+        .form-control:first-child {
+            border-right: 1px solid #CAD0D7;
+        }
+    }
+    .input-group-btn{
+        .btn{
+            &:first-child {
+                min-width: 110px;
+            }
+            &:not(:first-child) {
+                border-left-width: 0;
+            }
+        }
+    }
+}
+
+.filter-label {
+    padding-left: 5px;
+}
+
+.filter-item {
+    transform: none;
+    top: auto;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    background-color: #FFF;
+    padding: 0 5px 0 15px;
+    margin-right: 20px;
+    border-radius: 3px;
+    position: relative;
+    list-style: none;
+    float: left;
+    //border: 1px solid #cad0d7;
+    font-weight: 500;
+    line-height: 30px;
+    font-size: 14px;
+    cursor: move;
+}
+
+.filter-panel-drop-area {
+    width: calc(100% - 390px);
+    float: left;
+    padding-left: 15px;
+}
+
+li.placeholder {
+    background-color: #dceffd;
+    color: #52aef7;
+    text-align: right;
+}
+
+.search-item {
+    min-width: 150px;
+    width: 150px;
+}
+/*new - this is part of navbar toggle filter menu and it was brought from tipui.scss line 462 - 574 */
+
+.header-title {
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    line-height: 64px;
+    left: 0;
+    z-index: -1;
+    h2 {
+        line-height: 64px;
+        margin: 0;
+        color: $white;
+    }
+}

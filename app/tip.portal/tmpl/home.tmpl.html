@@ -1,0 +1,30 @@
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <div class="row" ng-repeat="module in modules track by $index" ng-if="modules.length > 1 && module.id !== 'c9a71a7e-d8c0-e3bf-9da4-d121fc22d799'">
+        <h2 class="col-xs-12">{{ module.name | uppercase }}</h2>
+        <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2" ng-repeat="link in module.quickLinks">
+            <a class="btn tile-wrapper" role="button" tabindex="0" href="#" ng-model="openurl" ng-click="openUrl(link, module)">
+                <div>
+                    <span ng-class="link.iconClass" class="icon-xlg"></span>
+                    <div class="tile-heading">
+                        <h5 data-ng-bind="link.title" data-ellipsis data-ellipsis-symbol="..."></h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="row" ng-repeat="module in modules track by $index" ng-if="modules.length === 1 && module.id === 'c9a71a7e-d8c0-e3bf-9da4-d121fc22d799'">
+        <h2 class="col-xs-12">{{ module.name | uppercase }}</h2>
+        <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2" ng-repeat="link in module.quickLinks">
+            <a class="btn tile-wrapper" role="button" tabindex="0" href="#" ng-model="openurl" ng-click="openUrl(link, module)">
+                <div>
+                    <span ng-class="link.iconClass" class="icon-xlg"></span>
+                    <div class="tile-heading">
+                        <h5 data-ng-bind="link.title" data-ellipsis data-ellipsis-symbol="..."></h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+</div>
+

@@ -1,0 +1,22 @@
+
+.module-selector-scrollbar {
+    overflow-y: auto;
+    max-height: 610px;
+
+    &::-webkit-scrollbar-track
+    {
+        border-radius: 0;
+        background-color: #F5F5F5;
+    }
+    &::-webkit-scrollbar
+    {
+        width: 12px;
+        background-color: #F5F5F5;
+    }
+    &::-webkit-scrollbar-thumb
+    {
+        border-radius: 0;
+        background-color: #97999b;
+    }
+
+}

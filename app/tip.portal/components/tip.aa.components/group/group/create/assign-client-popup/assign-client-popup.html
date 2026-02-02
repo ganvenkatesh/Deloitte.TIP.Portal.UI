@@ -1,0 +1,31 @@
+<div ng-controller="tip.portal.components.aa.group.AssignClientController">
+    <div class="modal-header">
+        <h1 class="modal-title">Assign Client</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-aa-client-search-form  configuration="formConfiguration"
+                                            grids="grids"></tip-aa-client-search-form>
+
+                <div ng-show="clientType === 'globalClient'" class="row" style="padding-top: 15px; padding-left: 15px; padding-right: 15px">
+                    <tip-grid widget-id="globalClientDataGrid"
+                              selected-rows="selectedRows"
+                              grid-data-source="grids.globalClient.dataSource"
+                              options="grids.globalClient.options"></tip-grid>
+                </div>
+                <div ng-show="clientType === 'localClient'" class="row" style="padding-top: 15px; padding-left: 15px; padding-right: 15px">
+                    <tip-grid widget-id="localClientDataGrid"
+                              selected-rows="selectedRows"
+                              grid-data-source="grids.localClient.dataSource"
+                              options="grids.localClient.options"></tip-grid>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="closeWindow()">Cancel</button>
+        <button class="btn btn-primary" ng-click="assignClient()" ng-disabled="!clientSelected">Select</button>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<div kendo-window="confirmationWindow" k-options="kendoConfirmationWindowOptions"></div>
+
+<tip-provisioning-search configuration="searchConfiguration" fn-filter="search" is-done="hasPerformedSearch"></tip-provisioning-search>
+<hr ng-if="hasPerformedSearch"/>
+<div ng-show="hasPerformedSearch">
+	<div class="col-xs-12">
+		<tip-grid 	widget-id="admin-search-provisioning-grid"
+					tipui-config="tipuiConfig"
+		          	grid-data-source="nonDeloitteUserDataSource"
+		          	options="nonDeloitteUserDataOptions"
+					presets="presets"></tip-grid>
+	</div>
+</div>

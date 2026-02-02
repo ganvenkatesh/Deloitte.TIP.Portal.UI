@@ -1,0 +1,23 @@
+[
+  {
+    "id": "c9a71a7e-d8c0-e3bf-9da4-d121fc22d799",
+    "name": "PlatformServices",
+    "longName": "Platform Services",
+    "memberFirm": "GLOBAL",
+    "integrationType": "External",
+    "corsURLs": [
+      "*"
+    ],
+    "endpoint": "https://ussltct1102.taxtip.deloittehosting.com/tipcore-qa2"
+  },
+  {
+    "id": "98e052a4-b764-4229-8d5c-d0e9f08e4fb3",
+    "name": "AA",
+    "longName": "Platform Admin",
+    "corsURLs": [
+      "*"
+    ],
+    "url": "https://aa-qa2.taxtip.deloittehosting.com/aaadmin",
+    "endpoint": "https://aaapi-qa2.taxtip.deloittehosting.com"
+  }
+]

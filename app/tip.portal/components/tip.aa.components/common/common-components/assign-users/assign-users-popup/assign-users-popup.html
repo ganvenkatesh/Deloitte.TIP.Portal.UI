@@ -1,0 +1,78 @@
+<div ng-controller="tip.portal.components.aa.group.AssignUsersController" class="deloitte-user-popup">
+    <style>
+
+        .left {
+            width: 69%;
+            max-height: 385px;
+            min-height: 385px;
+        }
+
+        .copy_button {
+            display: block;
+            margin-top: 25%;
+            float: right;
+        }
+
+            .copy_button:hover {
+                color: #fff !important;
+                background: greenyellow;
+            }
+
+        .right {
+            width: 30%;
+            height: 385px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 1px solid #efefef;
+            padding: 10px 0 10px 10px;
+            margin-right: 0;
+            margin-left: 0;
+        }
+
+        .users-wrap {
+            display: block;
+            float: left;
+            max-height: 345px;
+            min-height: 345px;
+            width: 92%;
+            position: relative;
+        }
+    </style>
+    <div class="modal-header">
+        <h1 class="modal-title">Assign User</h1>
+        <i class="glyphish-close icon-sm tip-modal-close-button" role="button" ng-click="closeWindow()"></i>
+    </div>
+    <div class="modal-body">
+        <div class="row assignusers">
+            <div class="left col-xs-8">
+                <div class="users-wrap">
+                    <tip-grid widget-id="listUsersGrid"
+                              popover-is-open="users4GroupIssue.value" popover-placement="top"
+                              popover-class="popover-alert-warning"
+                              uib-popover="{{users4GroupIssue.text}}" popover-trigger="none"
+                              grid-data-source="listUsersDataSource"
+                              selected-rows="selectedUserRows"
+                              options="listUsersOptions">
+                    </tip-grid>
+                </div>
+                <div class="copy_button btn" ng-click="addSelectedUsers()"
+                     ng-disabled="readOnly"
+                     title="Add Selected User">
+                    <i class="glyphish-arrow-right-filled icon-xs group-add"></i>
+                </div>
+            </div>
+            <div class="right col-xs-4">
+                <label>Selected Users:</label>
+                <div kendo-tree-view k-data-source="selectedDataSource" k-on-change="selectedItem = dataItem">
+                    <span k-template>
+                        {{dataItem.text}} <i class="glyphish-trash action-icon blue-grey icon-sm" ng-click='removeSelectedUser(dataItem)' ng-if='!usersGroupManagmentDataSource.get(dataItem.id)'></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-secondary" ng-click="closeWindow()">Cancel</button>
+        <button class="btn btn-primary" ng-click="addUsers()">Add</button>
+    </div>
+</div>

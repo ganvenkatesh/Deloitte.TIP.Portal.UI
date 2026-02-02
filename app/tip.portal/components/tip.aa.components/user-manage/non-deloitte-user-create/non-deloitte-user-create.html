@@ -1,0 +1,487 @@
+<div kendo-window="assignGroupsWindow" k-options="assignGroupsOptions"></div>
+<h1>Add Non-Deloitte User</h1>
+
+<div class="tip-wizard">
+    <ul class="tip-nav tip-nav-pills tip-nav-justified tip-thumbnail">
+        <li ng-class="stepNo === 1 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">Select Client</h3>
+            <p class="list-group-item-text">Select a Client for the Non-Deloitte User</p>
+        </a></li>
+        <li ng-if="hasManageProviderPermission" ng-class="stepNo === 2 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">Select User Type</h3>
+            <p class="list-group-item-text">Select a User Type for the Non-Deloitte User</p>
+        </a></li>
+        <li ng-class="stepNo === 3 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">User Information</h3> 
+            <p class="list-group-item-text">Enter information for the new user</p>
+        </a></li>
+        <li ng-if="PLATFORM_ADMIN === CURRENT_MODULE ? !configuration.identityServerClientsTab.disabled : configuration.identityServerClientsTab.disabled"
+            ng-class="stepNo === 4 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">Choose Module</h3>
+            <p class="list-group-item-text">Assign user to module and select Identity server client for post
+                registration redirection</p>
+        </a></li>
+        <li ng-class="stepNo === 5 ? 'active' : 'disabled'"><a href="#">
+            <h3 class="list-group-item-heading">Assign Groups</h3>
+            <p class="list-group-item-text">Assign groups to the user. Optional step</p>
+        </a></li>
+        <li ng-class="stepNo === 6 ? 'active' : 'disabled'" ng-if="roleAssignAvailable"><a href="#">
+            <h3 class="list-group-item-heading">Assign Roles</h3>
+            <p class="list-group-item-text">Assign roles to the user. Optional step</p>
+        </a></li>
+    </ul>
+</div>
+
+<div ng-show="stepNo === 1">
+    <tip-aa-client-search configuration="aaClientSearchConfiguration"
+                          clear-selected-rows="clearSelectedRadioButtons"></tip-aa-client-search>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="continue(stepNo - 1)" ng-disabled="true">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="goToNonDeloitteUsers()">
+            <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" ng-disabled="true">
+            <span>Create User</span>
+        </button>
+        <button class="btn btn-secondary" ng-click="continue(stepNo + 1 + !hasManageProviderPermission)"
+                ng-disabled="!selectedClient.id || stepNo === 4">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-if="hasManageProviderPermission" ng-show="stepNo === 2">
+    <div class="tab-content form-group-controls-container">
+        <div class="row tip-form-group">
+            <div class="col-xs-2 form-control-label">
+                <label>Provider</label>
+            </div>
+            <div class="col-xs-3 provider-list">
+                <select kendo-drop-down-list
+                        style="width: 100%;"
+                        k-options="providerOptions"
+                        k-rebind="providerOptions"
+                        k-ng-model="provider.selectedProvider">
+                </select>
+            </div>
+        </div>
+        <fieldset class="row tip-form-group" ng-show="provider.selectedProvider.providerId.toLowerCase()==CIAMProviderId.toLowerCase()">
+            <legend>CIAM Invite</legend>
+            <div class="row tip-form-group">
+                <div class="col-xs-2 form-control-label">
+                    <label>Preferred language</label>
+                </div>
+                <div class="col-xs-3">
+                    <select kendo-drop-down-list
+                            style="width: 100%;"
+                            k-options="provider.languageOptions"
+                            k-ng-model="nonDeloitteUserDetails.ciamUser.preferredLanguage">
+                    </select>
+                </div>
+            </div>
+            <div class="row tip-form-group">
+                <div class="col-xs-2 form-control-label">
+                    <label>Send CIAM invitation email<i class="glyphish-info blue-grey" tooltip-placement="right"
+                        uib-tooltip="Yes-To send default registration email. No -To recieve user registration link and send registration email by some other means ">
+                    </i></label>
+                </div>
+                <div class="col-xs-8 radio">
+                    <label class="col-xs-3">
+                        <input type="radio" ng-model="nonDeloitteUserDetails.ciamUser.sendEmail" name="ciamUser.sendEmail" ng-value="true" />
+                        <span></span>
+                        Yes
+                    </label>
+                    <label class="col-xs-3">
+                        <input type="radio" ng-model="nonDeloitteUserDetails.ciamUser.sendEmail" name="ciamUser.sendEmail" ng-value="false" />
+                        <span></span>
+                        No
+                    </label>
+                </div>
+            </div>
+            <div class="row tip-form-group">
+                <div class="col-xs-2 form-control-label">
+                    <label>Inline migration <i class="glyphish-info blue-grey " tooltip-placement="right"
+                        uib-tooltip="When user has not setup the account yet and tried accessing the application. Yes - Users will be presented with inline
+                                    on-boarding screens to setup their profile and when selected No- They would be shown an error that the account does not exist">
+                    </i></label>
+                </div>
+                <div class="col-xs-8 radio">
+                    <label class="col-xs-3">
+                        <input type="radio" ng-model="nonDeloitteUserDetails.ciamUser.migrated" name="ciamUser.migrated" ng-value="true" />
+                        <span></span>
+                        Yes
+                    </label>
+                    <label class="col-xs-3">
+                        <input type="radio" ng-model="nonDeloitteUserDetails.ciamUser.migrated" name="ciamUser.migrated" ng-value="false" />
+                        <span></span>
+                        No
+                    </label>
+                </div>
+            </div>
+            <div class="row tip-form-group">
+                <div class="col-xs-2 form-control-label">
+                     <label>Create User In CIAM <i class="glyphish-info blue-grey " tooltip-placement="right"
+                        uib-tooltip="Yes - Create user in CIAM, No - Create user only in TIP">
+                    </i> </label>
+                </div>
+                <div class="col-xs-8 radio">
+                    <label class="col-xs-3">
+                        <input type="radio" ng-model="nonDeloitteUserDetails.ciamUser.createUserInCiam" name="ciamUser.createUserInCiam" ng-value="true" />
+                        <span></span>
+                        Yes
+                    </label>
+                    <label class="col-xs-3">
+                        <input type="radio" ng-model="nonDeloitteUserDetails.ciamUser.createUserInCiam" name="ciamUser.createUserInCiam" ng-value="false" />
+                        <span></span>
+                        No
+                        </label>
+                        <label class="col-xs-6 error-message invalid" 
+                            ng-if="(nonDeloitteUserDetails.ciamUser.migrated == true || nonDeloitteUserDetails.ciamUser.sendEmail == true)&& nonDeloitteUserDetails.ciamUser.createUserInCiam == false">Create
+                            user in CIAM should be true if SendEmail/Inline migration is true</label>
+                        </div>
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="continue(stepNo - 1)">
+                <span class="glyphish glyphish-arrow-left icon-xs"></span>
+                Back
+        </button>
+        <button class="btn btn-secondary" ng-click="goToNonDeloitteUsers()">
+            <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" ng-click="createNonDeloitteUser()" ng-disabled="true">
+            <span>Create User</span>
+        </button>
+        <button class="btn btn-secondary" ng-click="continue(stepNo + 1)" ng-disabled="(nonDeloitteUserDetails.ciamUser.migrated == true || nonDeloitteUserDetails.ciamUser.sendEmail == true)&& nonDeloitteUserDetails.ciamUser.createUserInCiam == false">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 3">
+    <h1>
+        {{selectedClient.ClientName}}
+    </h1>
+
+    <div class="tab-content form-group-controls-container">
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>User Name</label>
+            </div>
+            <div class="col-xs-5">
+                <input type="text" class="form-control" name="userName" ng-value="getUserName()" ng-disabled="true">
+            </div>
+        </div>
+        <div class="row tip-form-group" has-error-block>
+            <div class="col-xs-3 form-control-label">
+                <label class="control-label required">First Name</label>
+            </div>
+            <div class="col-xs-5">
+                <input type="text" class="form-control" name="firstName" ng-model="nonDeloitteUserDetails.firstName"
+                       tip-aa-validation="nonDeloitteUserCreateValidation"
+                       tip-aa-required-msg="First Name is required."
+                       tip-aa-pattern-val="^([a-zA-Z0-9 ]*)$"
+                       tip-aa-pattern-msg="Firstname can contain only alphabets and numbers" 
+                       tip-aa-max-val="100"
+                       tip-aa-max-msg="First Name can contain maximum of 100 characters">
+            </div>
+        </div>
+        <div class="row tip-form-group" has-error-block>
+            <div class="col-xs-3 form-control-label">
+                <label class="control-label required">Last Name</label>
+            </div>
+            <div class="col-xs-5">
+                <input type="text" class="form-control" name="lastName" ng-model="nonDeloitteUserDetails.lastName"
+                       tip-aa-validation="nonDeloitteUserCreateValidation" tip-aa-required-msg="Last Name is required."
+                       tip-aa-max-val="100"
+                       tip-aa-max-msg="Last Name can contain maximum of 100 characters"
+                       tip-aa-pattern-val="^([a-zA-Z0-9 ]*)$"
+                       tip-aa-pattern-msg="Lastname can contain alphabets or numbers">
+            </div>
+        </div>
+        <div class="row tip-form-group" has-error-block>
+            <div class="col-xs-3 form-control-label">
+                <label class="control-label required">User Email</label>
+            </div>
+            <div class="col-xs-5">
+                <input type="text" class="k-input form-control" name="userEmail"
+                       ng-model="nonDeloitteUserDetails.userEmail" tip-aa-validation="nonDeloitteUserCreateValidation"
+                       tip-aa-required-msg="User Email is required."
+                       tip-aa-email-msg="Please enter a valid email address."
+                       tip-aa-pattern-msg="Domain should meet allowed domains."
+                       tip-aa-pattern-val="{{clientRulesPaterns[selectedClient.Id || selectedClient.id]}}">
+                       
+                <span class="glyphish-info" data-test="user-email-tooltip"
+                      uib-tooltip="Allowed domains list: {{clientRules[selectedClient.Id || selectedClient.id].join(', ')}}"
+                      ng-show="clientRules[selectedClient.Id || selectedClient.id]"></span>
+            </div>
+        </div>
+        <!-- <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Work Phone</label>
+            </div>
+            <div ng-class="phones.workPhoneNumber && !phones.selectedWorkRegionCode ? 'col-xs-2 has-error' : 'col-xs-2'"
+                 has-error-block>
+                <select kendo-drop-down-list
+                        k-options="workCountryCodesOptions"
+                        k-rebind="workCountryCodesOptions"
+                        k-ng-model="phones.selectedWorkRegionCode"
+                        ng-class="phones.workPhoneNumber && !phones.selectedWorkRegionCode ? 'k-invalid' : ''">
+                </select>
+                <div class="error-message" ng-if="phones.workPhoneNumber && !phones.selectedWorkRegionCode">Select
+                    country code
+                </div>
+            </div>
+            <div class="col-xs-3" has-error-block>
+                <input type="text"
+                       class="k-input form-control"
+                       ng-model="phones.workPhoneNumber"
+                       ng-keypress="keyPressPhone($event)"
+                       ng-change="setWorkPhoneNumber()"
+                       tip-aa-validation="nonDeloitteWorkPhoneValidation"
+                       tip-aa-pattern-val="^\d+$"
+                       tip-aa-pattern-msg="Enter a valid phone number in international format. Only digit characters are valid">
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Cell Phone</label>
+            </div>
+            <div ng-class="phones.cellPhoneNumber && !phones.selectedCellRegionCode ? 'col-xs-2 has-error' : 'col-xs-2'"
+                 has-error-block>
+                <select kendo-drop-down-list
+                        k-options="cellCountryCodesOptions"
+                        k-rebind="cellCountryCodesOptions"
+                        k-ng-model="phones.selectedCellRegionCode"
+                        ng-class="phones.cellPhoneNumber && !phones.selectedCellRegionCode ? 'k-invalid' : ''">
+                </select>
+                <div class="error-message" ng-if="phones.cellPhoneNumber && !phones.selectedCellRegionCode">Select
+                    country code
+                </div>
+            </div>
+            <div class="col-xs-3" has-error-block>
+                <input type="text"
+                       class="k-input form-control"
+                       ng-model="phones.cellPhoneNumber"
+                       ng-keypress="keyPressPhone($event)"
+                       ng-change="setCellPhoneNumber()"
+                       tip-aa-validation="nonDeloitteCellPhoneValidation"
+                       tip-aa-pattern-val="^\d+$"
+                       tip-aa-pattern-msg="Enter a valid phone number in international format. Only digit characters are valid">
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Country:</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-drop-down-list
+                        k-options="countryOptions"
+                        k-rebind="countryOptions"
+                        k-ng-model="nonDeloitteUserDetails.countryCode"
+                        class="form-control"
+                        name="userCountry">
+                </select>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Office:</label>
+            </div>
+            <div class="col-xs-5" has-error-block>
+                <input type="text" class="form-control" name="userOffice"
+                       ng-model="nonDeloitteUserDetails.office"
+                       tip-aa-validation="nonDeloitteUserCreateInfoValidation"
+                       tip-aa-max-val="256"
+                       tip-aa-max-msg="Office must be between 1 and 256 characters.">
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Department:</label>
+            </div>
+            <div class="col-xs-5" has-error-block>
+                <input type="text" class="form-control" name="userDepartment"
+                       ng-model="nonDeloitteUserDetails.department"
+                       tip-aa-validation="nonDeloitteUserCreateInfoValidation"
+                       tip-aa-max-val="256"
+                       tip-aa-max-msg="Department must be between 1 and 256 characters.">
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Title:</label>
+            </div>
+            <div class="col-xs-5" has-error-block>
+                <input type="text" class="form-control" name="userTitle"
+                       ng-model="nonDeloitteUserDetails.title"
+                       tip-aa-validation="nonDeloitteUserCreateInfoValidation"
+                       tip-aa-max-val="256"
+                       tip-aa-max-msg="Title must be between 1 and 256 characters.">
+            </div>
+        </div> -->
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="continue(stepNo - 1 - !hasManageProviderPermission)">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="goToNonDeloitteUsers()">
+            <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" ng-disabled="stepNo === 1 || createNonDeloitteUserInProgress "
+                ng-click="createNonDeloitteUser()">
+            <span>Create User</span>
+        </button>
+        <button
+            class="btn btn-secondary"
+            ng-disabled="!(nonDeloitteUserDetails.firstName && nonDeloitteUserDetails.lastName && nonDeloitteUserDetails.userEmail) "
+            ng-click="nonDeloitteUserCreateValidation.validate() && continue(getStep(stepNo))">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 4">
+    <h1>
+        {{selectedClient.ClientName}}
+    </h1>
+    <div class="tab-content form-group-controls-container">
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Modules</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-multi-select="module"
+                        multiple="multiple"
+                        k-options="modulesOptions"
+                        k-rebind="modulesOptions"
+                        k-ng-model="selectedModules">
+
+                </select>
+            </div>
+        </div>
+        <div class="row tip-form-group">
+            <div class="col-xs-3 form-control-label">
+                <label>Default module</label>
+            </div>
+            <div class="col-xs-5">
+                <select kendo-drop-down-list="defaultModule"
+                        k-options="defaultModuleOptions"
+                        k-ng-model="selectedDefaultModule"
+                        class="form-control">
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="continue(stepNo - 1)" ng-disabled="stepNo === 1">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="goToNonDeloitteUsers()">
+            <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" ng-click="createNonDeloitteUser()"
+                ng-disabled="stepNo === 1 || createNonDeloitteUserInProgress">
+            <span>Create User</span>
+        </button>
+        <button class="btn btn-secondary" ng-click="continue(stepNo + 1)" ng-disabled="!selectedModules.length">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 5">
+    <h1>
+        {{selectedClient.ClientName}}
+    </h1>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <label class="control-label">User groups</label>
+        </div>
+    </div>
+    <div class="well">
+        <span ng-repeat="group in groups" class="tip-tag tag-md tag-tall tag-buttons tag-disabled">
+            <span class="group-name" title="{{group.name}}">{{group.name}}
+                <i class="glyphish-plus-filled icon-xs group-remove" ng-click="removeGroup(group.id)"></i>
+            </span>
+    	</span>
+        <span class="tip-tag tag-md tag-tall tag-buttons tag-add-new" ng-click="assignGroups()">
+            <span class="group-add-text">
+                <i class="glyphish-plus-filled icon-xs group-add"></i>
+                 Add New
+            </span>
+        </span>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary"
+                ng-click="PLATFORM_ADMIN === CURRENT_MODULE ? continue(stepNo - 1) : continue(stepNo - 2)"
+                ng-disabled="stepNo === 1">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="goToNonDeloitteUsers()">
+            <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" ng-click="createNonDeloitteUser()"
+                ng-disabled="stepNo === 1 || createNonDeloitteUserInProgress">
+            <span>Create User</span>
+        </button>
+        <button class="btn btn-secondary" ng-click="continue(stepNo + 1)"
+                ng-disabled="!selectedClient || !roleAssignAvailable">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>
+
+<div ng-show="stepNo === 6" ng-if="roleAssignAvailable">
+    <h1>
+        {{selectedClient.ClientName}}
+    </h1>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <label class="control-label">Roles</label>
+        </div>
+    </div>
+
+    <div class="well">
+        <div class="row">
+            <tip-aa-manage-roles assign-roles-modules="assignRolesModules" rm-roles="RMRoles"></tip-aa-manage-roles>
+        </div>
+    </div>
+
+    <div class="form-buttons group-button pull-right">
+        <button class="btn btn-secondary" ng-click="continue(stepNo - 1)" ng-disabled="stepNo === 1">
+            <span class="glyphish glyphish-arrow-left icon-xs"></span>
+            Back
+        </button>
+        <button class="btn btn-secondary" ng-click="goToNonDeloitteUsers()">
+            <span>Cancel</span>
+        </button>
+        <button class="btn btn-primary" ng-click="createNonDeloitteUser()"
+                ng-disabled="stepNo === 1 || createNonDeloitteUserInProgress">
+            <span>Create User</span>
+        </button>
+        <button class="btn btn-secondary" ng-click="continue(stepNo + 1)" ng-disabled="true">
+            Next
+            <span class="glyphish glyphish-arrow-right icon-xs"></span>
+        </button>
+    </div>
+</div>

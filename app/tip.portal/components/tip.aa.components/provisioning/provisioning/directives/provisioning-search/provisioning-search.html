@@ -1,0 +1,69 @@
+<div class="search-container">
+	<h1>Users Provisioning</h1>
+
+	<form class="form-horizontal" name="searchForm">
+		<div class="row tip-form-group">
+			<div class="col-xs-2 form-control-label">
+				<label>Choose a Module</label>
+			</div>
+			<div class="col-xs-5">
+                <tip-Aa-Module-Select options="moduleSelect"
+                                      class="form-control"
+                                      model="modulesSelectedId"
+                                      modules="modules"
+                                      option-label="'Select All'"/>
+            </div>
+		</div>
+
+		<div class="row tip-form-group">
+			<div class="col-xs-2 form-control-label">
+				<label>Search by</label>
+			</div>
+			<div class="col-xs-5">
+		        <select kendo-drop-down-list
+			        	class="form-control"
+		                k-options="searchTypeOptions"
+		                k-rebind="searchTypeOptions"
+		                k-ng-model="selectedSearchType">
+		        </select>
+			</div>
+		</div>
+
+		<div class="row tip-form-group has-feedback">
+			<div class="col-xs-2 form-control-label">
+				<label>Keyword(s)</label>
+			</div>
+
+			<div class="col-xs-5">
+		        <select ng-show="selectedSearchType === 'provisioningStatus'"
+		        		kendo-drop-down-list
+			        	class="form-control"
+			        	style="padding: 0;"
+		                k-options="provisioningStatusOptions"
+		                k-rebind="provisioningStatusOptions"
+		                k-ng-model="selectedProvisioningStatus">
+		        </select>
+
+				<div class="input-group" style="width: 100%" ng-show="selectedSearchType !== 'provisioningStatus'">
+					<input type="text"
+					       class="form-control placeholder-grey"
+					       placeholder="Enter at least {{configuration.fieldConfig.minLength}} characters to perform the search."
+					       style="padding-left: 14px;"
+					       ng-model="searchText"
+					       ng-minlength="configuration.fieldConfig.minLength"
+					       ng-maxlength="configuration.fieldConfig.maxLength"
+					       tabindex="0"
+					       ng-keypress="onEnter($event, searchText)"/>
+
+					<span class="input-group-btn" style="width:30px;">
+						<button ng-click="search(searchText)"
+								class="btn btn-default searchBtn"
+						        ng-disabled="!searchText.length || searchText.length < configuration.fieldConfig.minLength">
+							<i class="glyphish glyphish-search" style="font-weight:900;"></i>
+						</button>
+					</span>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

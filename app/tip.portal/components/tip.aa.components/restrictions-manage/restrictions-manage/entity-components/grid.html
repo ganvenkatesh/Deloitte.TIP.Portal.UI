@@ -1,0 +1,24 @@
+
+<div class="col-xs-12 modGrid" ng-if="modeAddNew" ng-show="!(validations.entity && selectedEntity.value)">
+    <div class="form-horizontal entityNote" ng-show="strings.entityNote">
+        {{strings.entityNote}}
+    </div>
+    <tip-grid widget-id="selectEntityGrid"
+            popover-is-open="selectedEntityIssue.value" popover-placement="top"
+            popover-class="popover-alert-warning"
+            uib-popover="{{selectedEntityIssue.text}}" popover-trigger="none"
+
+              grid-data-source="selectEntityDataSource"
+              options="entityOptions"
+              k-ng-model="selectedEntity.value"
+              presets="presets"></tip-grid>
+</div>
+<div ng-if="modeAddNew && (validations.entity && selectedEntity.value)" class="col-xs-5 modGrid"
+    data-test="selected-entity">
+    <span class="tip-tag tag-lg tag-buttons">
+        <span class="group-name"
+              title="{{selectedEntity.value.firstName}} {{selectedEntity.value.lastName}} ({{selectedEntity.value.email}})">{{selectedEntity.value.firstName}} {{selectedEntity.value.lastName}} ({{selectedEntity.value.email}})</span>
+        <i class="glyphish-plus-filled icon-xs group-remove"
+           ng-click="resetEntity();"></i>
+    </span>
+</div>
